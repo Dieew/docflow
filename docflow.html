@@ -18,6 +18,7 @@
 <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
 <symbol id="i-xls" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 9l4 6M12 9l-4 6M16 8v8"/></symbol>
 <symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 16v-4h1.5a1.2 1.2 0 0 1 0 2.4H8.5"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
 </defs></svg>
 
@@ -57,6 +58,7 @@
       <div><h2>Reenviar planilha revisada</h2><p>Aceita o .xlsx ou o .zip de CSVs baixados da etapa 2. Se preferir, gere o Word direto dos dados extraídos (modo teste).</p></div></div>
     <label class="frow" id="r_x"><div class="fi"><svg><use href="#i-doc"/></svg></div><div class="ft"><b>Planilha revisada (.xlsx ou .zip)</b><span id="n_x">Selecionar arquivo…</span></div><span class="btn ghost sm"><svg><use href="#i-folder"/></svg>Selecionar</span><input type="file" id="f_x" accept=".xlsx,.zip" hidden></label>
     <label class="frow" id="r_m"><div class="fi"><svg><use href="#i-word"/></svg></div><div class="ft"><b>Modelo Word próprio (opcional)</b><span id="n_m">Usar o modelo base…</span></div><span class="btn ghost sm"><svg><use href="#i-folder"/></svg>Selecionar</span><input type="file" id="f_m" accept=".docx" hidden></label>
+    <label class="frow" id="r_l"><div class="fi"><svg><use href="#i-img"/></svg></div><div class="ft"><b>Logo da empresa (opcional)</b><span id="n_l">PNG ou JPG – entra na capa do Word…</span></div><span class="btn ghost sm"><svg><use href="#i-folder"/></svg>Selecionar</span><input type="file" id="f_l" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden></label>
     <div><button class="btn" id="b_imp" disabled><svg><use href="#i-check"/></svg>Validar planilha</button></div>
     <div id="m3" class="msg"></div><div id="issues"></div>
     <label class="chk"><input type="checkbox" id="c_todos"> Incluir todos os projetos e itens (modo teste – ignora a coluna “Incluir no Word”)</label>

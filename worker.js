@@ -45,8 +45,10 @@ onmessage = async ev => {
       out = JSON.parse(py.runPython("bridge.importar(NF)"));
     } else if (m.t === "gerar") {
       if (m.modelo) put("modelo.docx", m.modelo);
-      py.globals.set("TODOS", !!m.todos); py.globals.set("TM", !!m.modelo);
-      out = JSON.parse(py.runPython("bridge.gerar(TODOS, TM)"));
+      let logoName = null;
+      if (m.logo) { const e = (m.logoNome.match(/\.[A-Za-z0-9]+$/) || [".png"])[0].toLowerCase(); logoName = "logo" + e; put(logoName, m.logo); }
+      py.globals.set("TODOS", !!m.todos); py.globals.set("TM", !!m.modelo); py.globals.set("LG", logoName);
+      out = JSON.parse(py.runPython("bridge.gerar(TODOS, TM, LG)"));
       if (out.ok) { out.docx = get("contestacao.docx"); xfer.push(out.docx); }
     } else if (m.t === "rh") {
       out = JSON.parse(py.runPython("bridge.rh()"));

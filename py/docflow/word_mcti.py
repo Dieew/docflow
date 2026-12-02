@@ -217,7 +217,24 @@ def sigla_pa(cat):
     return cat
 
 
-def generate(T, template_path, out_path, incluir_todos=False):
+def _put_logo(p, logo_path, rep, doc):
+    """Troca o marcador 'Logo da Empresa' pela imagem enviada (centralizada, até 7 cm x 3,5 cm)."""
+    set_par_text(p, "")
+    for pr in p.findall(W + "pPr"):
+        for h in pr.findall(W + "shd"): pr.remove(h)
+    if not logo_path: return
+    try:
+        par = docx.text.paragraph.Paragraph(p, doc._body)
+        par.alignment = 1
+        run = par.add_run()
+        pic = run.add_picture(logo_path, width=docx.shared.Cm(7))
+        if pic.height > docx.shared.Cm(3.5):
+            k = docx.shared.Cm(3.5) / pic.height; pic.width = int(pic.width * k); pic.height = docx.shared.Cm(3.5)
+    except Exception as e:
+        rep["avisos"].append("Não foi possível inserir a logo (use PNG ou JPG): %s" % e)
+
+
+def generate(T, template_path, out_path, incluir_todos=False, logo_path=None):
     doc = docx.Document(template_path)
     body = doc.element.body
     rep = {"projetos": 0, "itens": 0, "secoes_removidas": [], "avisos": [], "limites": [], "marcadores_restantes": []}
@@ -231,7 +248,7 @@ def generate(T, template_path, out_path, incluir_todos=False):
     for p in [e for e in els0 if is_p(e)]:
         t = ptext(p); ft = fold(t)
         if ft == "nome da empresa": fill_inline(p, razao)
-        elif ft == "logo da empresa": set_par_text(p, "")
+        elif ft == "logo da empresa": _put_logo(p, logo_path, rep, doc)
         elif ft.startswith("referente a lei do bem"): fill_year(p, ano)
         elif ft.startswith("empresa ") and groups(p): fill_inline(p, razao)
         elif ft.startswith("cnpj/mf") and groups(p) and len(ft) < 40: fill_inline(p, cnpj)

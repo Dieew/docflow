@@ -62,11 +62,11 @@ def importar(nome):
         return json.dumps({"ok": False, "erro": "Não foi possível abrir a planilha. Use o .xlsx ou o .zip de CSVs baixados do FI DocFlow.", "detalhe": traceback.format_exc()[-800:]})
 
 
-def gerar(todos, tem_modelo):
+def gerar(todos, tem_modelo, logo=None):
     try:
         if STATE["T"] is None: return json.dumps({"ok": False, "erro": "Extraia o Espelho ou reenvie a planilha antes de gerar o Word."})
         modelo = W + "/modelo.docx" if tem_modelo and os.path.exists(W + "/modelo.docx") else MODELO
-        rep = word_mcti.generate(STATE["T"], modelo, W + "/contestacao.docx", incluir_todos=bool(todos))
+        rep = word_mcti.generate(STATE["T"], modelo, W + "/contestacao.docx", incluir_todos=bool(todos), logo_path=(W + "/" + logo) if logo else None)
         return json.dumps({"ok": True, "relatorio": rep}, default=str)
     except Exception:
         return json.dumps({"ok": False, "erro": "Falha ao gerar o Word. O modelo enviado precisa ter a mesma estrutura do modelo base.", "detalhe": traceback.format_exc()[-800:]})

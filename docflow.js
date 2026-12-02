@@ -3,7 +3,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const R = n => n == null || n === '' || isNaN(Number(n)) ? (n || '—') : Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const step = n => document.querySelectorAll('#steps li').forEach((e, i) => { e.classList.toggle('on', i + 1 === n); e.classList.toggle('done', i + 1 < n) });
 function pick(inp, lab, dflt, box) { inp.onchange = () => { const f = inp.files[0]; $(lab).textContent = f ? f.name : dflt; $(box).classList.toggle('has', !!f) } }
-pick($('#f_e'), '#n_e', 'Arraste e solte o arquivo aqui ou', '#dz'); pick($('#f_x'), '#n_x', 'Selecionar arquivo…', '#r_x'); pick($('#f_m'), '#n_m', 'Usar o modelo base…', '#r_m');
+pick($('#f_e'), '#n_e', 'Arraste e solte o arquivo aqui ou', '#dz'); pick($('#f_x'), '#n_x', 'Selecionar arquivo…', '#r_x'); pick($('#f_m'), '#n_m', 'Usar o modelo base…', '#r_m'); pick($('#f_l'), '#n_l', 'PNG ou JPG – entra na capa do Word…', '#r_l');
 const dz = $('#dz');
 ['dragenter', 'dragover'].forEach(e => dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.add('over') }));
 ['dragleave', 'drop'].forEach(e => dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.remove('over') }));
@@ -65,7 +65,8 @@ $('#b_imp').onclick = async () => {
 $('#b_gen').onclick = async () => {
   $('#b_gen').disabled = true; const m = $('#m3'); m.className = 'msg'; m.textContent = 'Gerando o Word…';
   const mf = $('#f_m').files[0], mb = mf ? await mf.arrayBuffer() : null;
-  const o = await call({ t: 'gerar', modelo: mb, todos: $('#c_todos').checked }, mb ? [mb] : []); sync();
+  const lf = $('#f_l').files[0], lb = lf ? await lf.arrayBuffer() : null;
+  const o = await call({ t: 'gerar', modelo: mb, todos: $('#c_todos').checked, logo: lb, logoNome: lf ? lf.name : '' }, [...(mb ? [mb] : []), ...(lb ? [lb] : [])]); sync();
   if (!o.ok) { m.textContent = o.erro; m.classList.add('err'); console.error(o.detalhe); return }
   m.textContent = '';
   const r = o.relatorio;
