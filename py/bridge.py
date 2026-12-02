@@ -28,7 +28,7 @@ def _resumo_front(T, R=None):
 
 
 def _write_all(T):
-    dados.write_xlsx(T, W + "/dados.xlsx"); dados.write_csv_zip(T, W + "/dados_csv.zip"); dados.write_json(T, W + "/dados.json")
+    dados.write_xlsx(T, W + "/dados.xlsx"); dados.write_csv_zip(T, W + "/dados_csv.zip")
 
 
 def extrair(nome, report_progress=None):
@@ -59,7 +59,7 @@ def importar(nome):
         return json.dumps({"ok": True, "bloqueios": [{"local": a[1], "msg": a[2]} for a in bl], "avisos": [{"local": a[1], "msg": a[2]} for a in issues if a[0] != "bloqueio"],
                            "pode_gerar": not bl, "marcados": marcados})
     except Exception:
-        return json.dumps({"ok": False, "erro": "Não foi possível abrir a planilha. Use o .xlsx, o .zip de CSVs ou o .json baixados do FI DocFlow.", "detalhe": traceback.format_exc()[-800:]})
+        return json.dumps({"ok": False, "erro": "Não foi possível abrir a planilha. Use o .xlsx ou o .zip de CSVs baixados do FI DocFlow.", "detalhe": traceback.format_exc()[-800:]})
 
 
 def gerar(todos, tem_modelo):

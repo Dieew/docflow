@@ -390,12 +390,12 @@ def _build_project(doc, els, p, T, todos, rep, seq):
         code = r.get("categoria_modelo") or cat_code(r.get("tipo", ""))
         b = pick(code, r.get("origem")); kind = "material" if code == "material_consumo" else "terceiro"
         if b is None: rep["avisos"].append("Projeto %s: não há bloco no modelo para '%s' (item %s)." % (num, r.get("tipo"), r.get("id"))); continue
-        b["rows"].append((kind, r)); summary.append((b["head"] is not None and clean(ptext(b["head"])), r.get("razao_social") or r.get("descricao_servico") or "", r))
+        b["rows"].append((kind, r)); summary.append((b["code"], r.get("razao_social") or r.get("descricao_servico") or "", r))
     for r in rhs:
         code = "rh_exclusivo" if fold(r.get("dedicacao")).startswith("exclusiv") else "rh_parcial"
         b = pick(code)
         if b is None: rep["avisos"].append("Projeto %s: sem bloco de RH '%s' no modelo." % (num, code)); continue
-        b["rows"].append(("rh", r)); summary.append((clean(ptext(b["head"])), "%s – %s" % (r.get("item"), r.get("nome") or r.get("funcao") or ""), r))
+        b["rows"].append(("rh", r)); summary.append((b["code"], "%s – %s" % (r.get("item"), r.get("nome") or r.get("funcao") or ""), r))
     for b in blocks:
         if not b["rows"]:
             remove(b["head"])
@@ -428,27 +428,56 @@ def _summary_table(doc, els, summary, num, seq):
     ole = None
     for e in els:
         if e.getparent() is not None and is_p(e) and e.find(".//" + W + "object") is not None: ole = e
-    rows = [("Categoria", "Item", "Declarado (R$)", "Glosado (R$)", "Contestação (R$)")]
-    td = tg = tc = 0.0
-    for cat, nome, r in summary:
-        d, g, c = money(r.get("valor_declarado")) or 0.0, money(r.get("valor_glosado")) or 0.0, money(r.get("valor_contestacao"))
-        c = g if c is None else c
-        td += d; tg += g; tc += c
-        rows.append((cat, nome[:70], f(d), f(g), f(c)))
-    rows.append(("Total", "", f(td), f(tg), f(tc)))
-    t = doc.add_table(rows=len(rows), cols=5)
-    try: t.style = "Table Grid"
-    except Exception: pass
-    for i, row in enumerate(rows):
-        for j, val in enumerate(row):
-            cell = t.cell(i, j); cell.text = ""
-            run = cell.paragraphs[0].add_run(val); run.font.size = docx.shared.Pt(8)
-            if i == 0 or i == len(rows) - 1: run.bold = True
-            if j >= 2: cell.paragraphs[0].alignment = 2
+    # tabela nativa com o MESMO layout do objeto Excel do modelo (11 categorias fixas + Total);
+    # o que não puder ser preenchido fica em branco.
+    LINHAS = [("Universidades", "universidade"), ("Inst. Pesquisa", "instituicao_pesquisa"), ("Inventor Independente", "inventor_independente"),
+              ("Microempresa", "microempresa"), ("Empresa de Peq. Porte", "epp"), ("Inventor Independente", None),
+              ("Serv Apoio Tec., Tec Ind Basica e Viagens", "apoio_tecnico"), ("Serv Apoio Tec., Tec Ind Basica e Viagens - PJ", "apoio_tecnico_pj"),
+              ("Material de Consumo", "material_consumo"), ("RH Exclusivos", "rh_exclusivo"), ("RH Parciais", "rh_parcial")]
+    acc = {}
+    for code, nome, r in summary:
+        a = acc.setdefault(code, [None, None, None])
+        for k, key in enumerate(("valor_declarado", "valor_glosado", "valor_contestacao")):
+            v = money(r.get(key))
+            if v is not None: a[k] = (a[k] or 0.0) + v
+    nl = len(LINHAS) + 3
+    t = doc.add_table(rows=nl, cols=4)
     tbl = t._tbl
+    FONT, SZ = "Book Antiqua", 10
+    def shade(cell, fill="D9D9D9"):
+        tcPr = cell._tc.get_or_add_tcPr(); sh = OxmlElement("w:shd"); sh.set(qn("w:val"), "clear"); sh.set(qn("w:color"), "auto"); sh.set(qn("w:fill"), fill); tcPr.append(sh)
+    def put(cell, text, bold=False, italic=False, align=0):
+        p = cell.paragraphs[0]; p.alignment = align; p.paragraph_format.keep_with_next = True
+        p.paragraph_format.space_before = docx.shared.Pt(2); p.paragraph_format.space_after = docx.shared.Pt(2)
+        r = p.add_run(text); r.bold = bold; r.italic = italic; r.font.size = docx.shared.Pt(SZ); r.font.name = FONT
+        r._r.get_or_add_rPr().rFonts.set(qn("w:hAnsi"), FONT)
+    # bordas
+    tblPr = tbl.tblPr; bd = OxmlElement("w:tblBorders")
+    for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        e = OxmlElement("w:" + side); e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "4"); e.set(qn("w:space"), "0"); e.set(qn("w:color"), "000000"); bd.append(e)
+    tblPr.append(bd)
+    widths = [docx.shared.Cm(6.2), docx.shared.Cm(3.4), docx.shared.Cm(3.4), docx.shared.Cm(3.4)]
+    t.autofit = False
+    for row in t.rows:
+        for j, c in enumerate(row.cells): c.width = widths[j]
+    h = t.cell(0, 0).merge(t.cell(1, 0)); shade(h); put(h, "Dispêndio", bold=True, align=1)
+    for j, nm in enumerate(("Declarado", "Glosado", "Contestado"), 1):
+        shade(t.cell(0, j)); put(t.cell(0, j), nm, bold=True, align=1)
+        shade(t.cell(1, j)); put(t.cell(1, j), "R$", italic=True, align=1)
+    tot = [0.0, 0.0, 0.0]; has = [False] * 3
+    for i, (nome, code) in enumerate(LINHAS, 2):
+        put(t.cell(i, 0), nome)
+        vals = acc.get(code, [None] * 3) if code else [None] * 3
+        for k in range(3):
+            put(t.cell(i, k + 1), f(vals[k]) if vals[k] is not None else "", align=2)
+            if vals[k] is not None: tot[k] += vals[k]; has[k] = True
+    last = nl - 1
+    shade(t.cell(last, 0)); put(t.cell(last, 0), "Total", bold=True)
+    for k in range(3):
+        shade(t.cell(last, k + 1)); put(t.cell(last, k + 1), "R$" + f(tot[k]) if has[k] else "R$0,00", bold=True, align=1)
+    # tabela no lugar do objeto Excel (mantém a legenda)
     if ole is not None: ole.addprevious(tbl); remove(ole)
     else: cap.addprevious(tbl)
-    keep = OxmlElement("w:p"); tbl.addnext(keep); keep.getparent().remove(keep)
 
 
 # ---------------------------------------------------------------- seções do programa

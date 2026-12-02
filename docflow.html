@@ -4,48 +4,87 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header><a class="home" href="index.html" title="Voltar ao FI Automations"><span class="fi">FI</span><span class="au">Automations</span></a><span class="sep">/</span><span class="badge">FI Doc Flow</span><span class="sub">Contestação de parecer – Lei do Bem</span></header>
-<main>
-<div class="priv">🔒 Tudo roda no seu navegador: o PDF e as planilhas não são enviados a nenhum servidor.</div>
-<div id="boot">Iniciando…</div>
-<ol class="steps"><li id="s1" class="on">1 · Enviar o Espelho</li><li id="s2">2 · Baixar os dados</li><li id="s3">3 · Reenviar planilha revisada</li><li id="s4">4 · Baixar Word</li></ol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18"/><path d="M12 12v8M9 15l3-3 3 3"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+<symbol id="i-word" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l1.5 6L10.5 10l2 5L14 9M16.5 10h2M16.5 14h2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-xls" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 9l4 6M12 9l-4 6M16 8v8"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 16v-4h1.5a1.2 1.2 0 0 1 0 2.4H8.5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+</defs></svg>
 
-<section id="p1" class="card">
-  <h2>Envie o Espelho do FormP&amp;D</h2>
-  <p class="muted">PDF com texto selecionável (recibo de entrega do formulário). Funciona com o espelho de qualquer empresa: a leitura é feita pela estrutura do formulário, não por posições fixas.</p>
-  <label class="drop"><b>Espelho FormP&amp;D (PDF)</b><span id="n_e">Selecionar PDF…</span><input type="file" id="f_e" accept=".pdf,application/pdf"></label>
-  <button class="btn" id="b_proc" disabled>Extrair dados do Espelho</button><div id="m1" class="msg"></div>
-</section>
+<div class="wrap">
+<header class="top">
+  <div class="logo"><svg><use href="#i-doc"/></svg></div>
+  <div><h1>Contestação de parecer – Lei do Bem</h1><p>Fluxo para envio, revisão e geração do Word da contestação.</p></div>
+  <a class="home" href="index.html"><svg><use href="#i-back"/></svg><span>FI <b>Automations</b></span></a>
+</header>
 
-<section id="p2" class="card hide">
-  <h2>Dados extraídos</h2>
+<div class="chips">
+  <div class="chip grow"><svg><use href="#i-lock"/></svg>Tudo roda no seu navegador: o PDF e as planilhas não são enviados a nenhum servidor.</div>
+  <div class="chip wait" id="boot"><svg><use href="#i-gear"/></svg><span>Iniciando motor…</span></div>
+</div>
+
+<ol class="steps" id="steps">
+  <li class="on"><svg><use href="#i-up"/></svg>1. Enviar o Espelho</li>
+  <li><svg><use href="#i-db"/></svg>2. Baixar os dados</li>
+  <li><svg><use href="#i-sync"/></svg>3. Reenviar planilha revisada</li>
+  <li><svg><use href="#i-word"/></svg>4. Baixar Word</li>
+</ol>
+
+<div class="grid">
+  <section class="card">
+    <div class="ch"><div class="ico pdf"><svg><use href="#i-pdf"/></svg></div>
+      <div><h2>Envie o Espelho do FormP&amp;D</h2><p>PDF com texto selecionável (recibo de entrega do formulário). Funciona com o espelho de qualquer empresa: a leitura é feita pela estrutura do formulário, não por posições fixas.</p></div></div>
+    <label class="drop" id="dz"><svg class="up"><use href="#i-cloud"/></svg><b>Espelho FormP&amp;D (PDF)</b>
+      <small id="n_e">Arraste e solte o arquivo aqui ou</small>
+      <span class="btn ghost sm"><svg><use href="#i-folder"/></svg>Selecionar PDF</span>
+      <input type="file" id="f_e" accept=".pdf,application/pdf" hidden></label>
+    <div class="acts"><button class="btn" id="b_proc" disabled><svg><use href="#i-gear"/></svg>Extrair dados do Espelho</button></div>
+    <div id="m1" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <div class="ch"><div class="ico xls"><svg><use href="#i-xls"/></svg></div>
+      <div><h2>Reenviar planilha revisada</h2><p>Aceita o .xlsx ou o .zip de CSVs baixados da etapa 2. Se preferir, gere o Word direto dos dados extraídos (modo teste).</p></div></div>
+    <label class="frow" id="r_x"><div class="fi"><svg><use href="#i-doc"/></svg></div><div class="ft"><b>Planilha revisada (.xlsx ou .zip)</b><span id="n_x">Selecionar arquivo…</span></div><span class="btn ghost sm"><svg><use href="#i-folder"/></svg>Selecionar</span><input type="file" id="f_x" accept=".xlsx,.zip" hidden></label>
+    <label class="frow" id="r_m"><div class="fi"><svg><use href="#i-word"/></svg></div><div class="ft"><b>Modelo Word próprio (opcional)</b><span id="n_m">Usar o modelo base…</span></div><span class="btn ghost sm"><svg><use href="#i-folder"/></svg>Selecionar</span><input type="file" id="f_m" accept=".docx" hidden></label>
+    <div><button class="btn" id="b_imp" disabled><svg><use href="#i-check"/></svg>Validar planilha</button></div>
+    <div id="m3" class="msg"></div><div id="issues"></div>
+    <label class="chk"><input type="checkbox" id="c_todos"> Incluir todos os projetos e itens (modo teste – ignora a coluna “Incluir no Word”)</label>
+    <div class="acts">
+      <button class="btn ok" id="b_gen" disabled><svg><use href="#i-word"/></svg>Gerar Word</button>
+      <button class="btn ghost sm" id="b_rh" disabled title="Planilha só com os profissionais de RH (dados do Espelho + o que já foi preenchido)"><svg><use href="#i-dl"/></svg>Baixar planilha RH preenchida</button>
+    </div>
+  </section>
+</div>
+
+<section id="p2" class="card full hide">
+  <div class="ch"><div class="ico dl"><svg><use href="#i-db"/></svg></div><div><h2>Dados extraídos</h2><p>Confira o resumo, baixe a planilha e preencha as colunas em âmbar (incluir no Word, glosado, aprovado, contestação e justificativa) e os campos do Resumo.</p></div></div>
   <div id="resumo" class="kv"></div>
   <div id="pills" class="pills"></div>
   <div id="alertas"></div>
-  <h3>Projetos</h3><div class="scroll"><table class="t" id="tb_proj"></table></div>
-  <h3>Baixar os dados</h3>
-  <p class="muted">Escolha o formato. Os três contêm os mesmos dados e qualquer um pode ser reenviado na etapa 3 depois de revisado. Preencha as colunas em âmbar (incluir no Word, glosado, aprovado, contestação e justificativa) e os campos do Resumo.</p>
-  <a class="btn" id="dl_x" href="#" download="FI_DocFlow_dados.xlsx">⬇ Excel (.xlsx)</a>
-  <a class="btn alt" id="dl_c" href="#" download="FI_DocFlow_dados_csv.zip">⬇ CSV (.zip)</a>
-  <a class="btn alt" id="dl_j" href="#" download="FI_DocFlow_dados.json">⬇ JSON</a>
-</section>
-
-<section id="p3" class="card">
-  <h2>Reenviar planilha revisada</h2>
-  <p class="muted">Aceita o .xlsx, o .zip de CSVs ou o .json baixados acima. Se preferir, gere o Word direto dos dados extraídos (modo teste).</p>
-  <label class="drop"><b>Planilha revisada (.xlsx, .zip ou .json)</b><span id="n_x">Selecionar arquivo…</span><input type="file" id="f_x" accept=".xlsx,.zip,.json"></label>
-  <label class="drop"><b>Modelo Word próprio (opcional)</b><span id="n_m">Usar o modelo base…</span><input type="file" id="f_m" accept=".docx"></label>
-  <button class="btn" id="b_imp" disabled>Validar planilha</button><div id="m3" class="msg"></div>
-  <div id="issues"></div>
-  <label class="chk"><input type="checkbox" id="c_todos"> Incluir todos os projetos e itens (modo teste – ignora a coluna “Incluir no Word”)</label>
-  <div class="row" id="acts">
-    <button class="btn ok" id="b_gen" disabled>Gerar Word</button>
-    <button class="btn alt sm" id="b_rh" disabled title="Planilha só com os profissionais de RH (dados do Espelho + o que já foi preenchido)">⬇ Baixar planilha RH preenchida</button>
+  <div class="sec">Projetos</div><div class="scroll"><table class="t" id="tb_proj"></table></div>
+  <div class="sec">Baixar os dados</div>
+  <div class="dls">
+    <a class="btn" id="dl_x" href="#" download="FI_DocFlow_dados.xlsx"><svg><use href="#i-xls"/></svg>Excel (.xlsx)</a>
+    <a class="btn ghost" id="dl_c" href="#" download="FI_DocFlow_dados_csv.zip"><svg><use href="#i-dl"/></svg>CSV (.zip)</a>
   </div>
 </section>
 
-<section id="p4" class="card hide"><h2>Documento gerado</h2><div id="rel"></div>
-  <a class="btn ok" id="dl_w" href="#" download="Contestacao_FI_DocFlow.docx">⬇ Baixar Word</a>
-  <p class="muted">Ao abrir no Word, aceite a atualização dos campos para atualizar o sumário e a numeração das tabelas.</p></section>
-</main>
+<section id="p4" class="card full hide">
+  <div class="ch"><div class="ico doc"><svg><use href="#i-word"/></svg></div><div><h2>Documento gerado</h2><p>Ao abrir no Word, aceite a atualização dos campos para atualizar o sumário e a numeração das tabelas.</p></div></div>
+  <div id="rel"></div>
+  <div class="dls"><a class="btn ok" id="dl_w" href="#" download="Contestacao_FI_DocFlow.docx"><svg><use href="#i-dl"/></svg>Baixar Word</a></div>
+</section>
+<div class="foot">FI Automations · FI Doc Flow</div>
+</div>
 <script src="docflow.js"></script></body></html>

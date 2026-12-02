@@ -38,7 +38,7 @@ onmessage = async ev => {
       py.runPython("bridge.reset()");
       put("espelho.pdf", m.pdf); py.globals.set("NE", m.nome);
       out = JSON.parse(py.runPython("bridge.extrair(NE, REPORT)"));
-      if (out.ok) { out.xlsx = get("dados.xlsx"); out.zip = get("dados_csv.zip"); out.json = get("dados.json"); xfer.push(out.xlsx, out.zip, out.json); }
+      if (out.ok) { out.xlsx = get("dados.xlsx"); out.zip = get("dados_csv.zip"); xfer.push(out.xlsx, out.zip); }
     } else if (m.t === "importar") {
       const ext = (m.nome.match(/\.[A-Za-z0-9]+$/) || [".xlsx"])[0].toLowerCase();
       put("revisada" + ext, m.buf); py.globals.set("NF", m.nome);

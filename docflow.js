@@ -1,9 +1,14 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const R = n => n == null || n === '' || isNaN(Number(n)) ? (n || '—') : Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-const step = n => document.querySelectorAll('.steps li').forEach((e, i) => e.classList.toggle('on', i + 1 === n));
-function pick(inp, lab, dflt) { inp.onchange = () => { const f = inp.files[0]; $(lab).textContent = f ? f.name : dflt; inp.parentElement.classList.toggle('has', !!f) } }
-pick($('#f_e'), '#n_e', 'Selecionar PDF…'); pick($('#f_x'), '#n_x', 'Selecionar arquivo…'); pick($('#f_m'), '#n_m', 'Usar o modelo base…');
+const step = n => document.querySelectorAll('#steps li').forEach((e, i) => { e.classList.toggle('on', i + 1 === n); e.classList.toggle('done', i + 1 < n) });
+function pick(inp, lab, dflt, box) { inp.onchange = () => { const f = inp.files[0]; $(lab).textContent = f ? f.name : dflt; $(box).classList.toggle('has', !!f) } }
+pick($('#f_e'), '#n_e', 'Arraste e solte o arquivo aqui ou', '#dz'); pick($('#f_x'), '#n_x', 'Selecionar arquivo…', '#r_x'); pick($('#f_m'), '#n_m', 'Usar o modelo base…', '#r_m');
+const dz = $('#dz');
+['dragenter', 'dragover'].forEach(e => dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.add('over') }));
+['dragleave', 'drop'].forEach(e => dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.remove('over') }));
+dz.addEventListener('drop', ev => { const f = ev.dataTransfer.files[0]; if (f) { const dt = new DataTransfer(); dt.items.add(f); $('#f_e').files = dt.files; $('#f_e').onchange() } });
+const CHECK = '<svg><use href="#i-check"/></svg>';
 
 let ready = false, hasData = false;
 const worker = new Worker('worker.js'); let seq = 0; const pend = {};
@@ -11,15 +16,15 @@ const sync = () => { $('#b_proc').disabled = !ready; $('#b_imp').disabled = !rea
 worker.onmessage = ev => {
   const m = ev.data;
   if (m.t === 'status') {
-    if (m.m === 'Pronto.') { ready = true; $('#boot').classList.add('ready'); $('#boot').textContent = '✔ Motor pronto'; sync() }
-    else if (!ready) $('#boot').textContent = m.m;
+    if (m.m === 'Pronto.') { ready = true; $('#boot').classList.remove('wait'); $('#boot').innerHTML = CHECK + 'Motor pronto'; sync() }
+    else if (!ready) $('#boot span').textContent = m.m;
     else { const el = $('#m1'); if (el.dataset.busy) el.textContent = m.m }
-  } else if (m.t === 'fatal') { $('#boot').textContent = 'Falha ao iniciar o motor Python: ' + m.m + '. Verifique a conexão com a internet e recarregue a página.' }
+  } else if (m.t === 'fatal') { $('#boot').innerHTML = '<span>Falha ao iniciar o motor: ' + esc(m.m) + '. Verifique a internet e recarregue.</span>' }
   else if (m.t === 'done') { pend[m.id](m.out); delete pend[m.id] }
 };
 const call = (msg, xfer = []) => new Promise(res => { const id = ++seq; pend[id] = res; worker.postMessage({ ...msg, id }, xfer) });
 const blobURL = (buf, type) => URL.createObjectURL(new Blob([buf], { type }));
-const MIME = { xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', zip: 'application/zip', json: 'application/json' };
+const MIME = { xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', zip: 'application/zip' };
 
 $('#b_proc').onclick = async () => {
   const e = $('#f_e').files[0], m = $('#m1'); m.className = 'msg';
@@ -30,8 +35,8 @@ $('#b_proc').onclick = async () => {
   delete m.dataset.busy; $('#b_proc').disabled = false;
   if (!o.ok) { m.textContent = o.erro; m.classList.add('err'); console.error(o.detalhe); return }
   m.textContent = ''; const r = o.res;
-  const kv = Object.entries(r.empresa).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<b>${esc(k)}</b><span>${esc(k.includes('(R$)') ? R(v) : v)}</span>`);
-  kv.push(`<b>Total do programa</b><span>${esc(R(r.total_programa))}</span>`);
+  const kv = Object.entries(r.empresa).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<div><small>${esc(k)}</small><span>${esc(k.includes('(R$)') ? R(v) : v)}</span></div>`);
+  kv.push(`<div><small>Total do programa</small><span>${esc(R(r.total_programa))}</span></div>`);
   $('#resumo').innerHTML = kv.join('');
   const v = r.validacoes;
   $('#pills').innerHTML = Object.entries(r.contagens).map(([k, n]) => `<span class="pill">${esc(k)}: ${esc(n)}</span>`).join('') +
@@ -41,13 +46,13 @@ $('#b_proc').onclick = async () => {
     (!v.divergentes.length && !v.revisar.length ? '<div class="al ok">Todas as somas conferem: RH + terceiros por projeto, total do programa, incentivos e relatório de preenchimento.</div>' : '');
   $('#tb_proj').innerHTML = '<tr><th>Nº</th><th>Título</th><th class="n">RH</th><th class="n">Terceiros</th><th class="n">Total</th></tr>' +
     r.projetos.map(p => `<tr><td>${esc(p.numero)}</td><td>${esc(p.titulo)}</td><td class="n">${esc(R(p.rh))}</td><td class="n">${esc(R(p.terceiros))}</td><td class="n">${esc(R(p.valor))}</td></tr>`).join('');
-  $('#dl_x').href = blobURL(o.xlsx, MIME.xlsx); $('#dl_c').href = blobURL(o.zip, MIME.zip); $('#dl_j').href = blobURL(o.json, MIME.json);
+  $('#dl_x').href = blobURL(o.xlsx, MIME.xlsx); $('#dl_c').href = blobURL(o.zip, MIME.zip);
   hasData = true; sync(); $('#p2').classList.remove('hide'); step(2); $('#p2').scrollIntoView({ behavior: 'smooth' });
 };
 
 $('#b_imp').onclick = async () => {
   const f = $('#f_x').files[0], m = $('#m3'); m.className = 'msg'; $('#issues').innerHTML = '';
-  if (!f) { m.textContent = 'Selecione a planilha (.xlsx, .zip ou .json).'; m.classList.add('err'); return }
+  if (!f) { m.textContent = 'Selecione a planilha (.xlsx ou .zip).'; m.classList.add('err'); return }
   m.textContent = 'Validando…'; const bx = await f.arrayBuffer();
   const o = await call({ t: 'importar', buf: bx, nome: f.name }, [bx]);
   if (!o.ok) { m.textContent = o.erro; m.classList.add('err'); console.error(o.detalhe); return }
