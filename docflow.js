@@ -1,0 +1,79 @@
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const R = n => n == null || n === '' || isNaN(Number(n)) ? (n || '—') : Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const step = n => document.querySelectorAll('.steps li').forEach((e, i) => e.classList.toggle('on', i + 1 === n));
+function pick(inp, lab, dflt) { inp.onchange = () => { const f = inp.files[0]; $(lab).textContent = f ? f.name : dflt; inp.parentElement.classList.toggle('has', !!f) } }
+pick($('#f_e'), '#n_e', 'Selecionar PDF…'); pick($('#f_x'), '#n_x', 'Selecionar arquivo…'); pick($('#f_m'), '#n_m', 'Usar o modelo base…');
+
+let ready = false, hasData = false;
+const worker = new Worker('worker.js'); let seq = 0; const pend = {};
+const sync = () => { $('#b_proc').disabled = !ready; $('#b_imp').disabled = !ready; $('#b_gen').disabled = !(ready && hasData); $('#b_rh').disabled = !(ready && hasData) };
+worker.onmessage = ev => {
+  const m = ev.data;
+  if (m.t === 'status') {
+    if (m.m === 'Pronto.') { ready = true; $('#boot').classList.add('ready'); $('#boot').textContent = '✔ Motor pronto'; sync() }
+    else if (!ready) $('#boot').textContent = m.m;
+    else { const el = $('#m1'); if (el.dataset.busy) el.textContent = m.m }
+  } else if (m.t === 'fatal') { $('#boot').textContent = 'Falha ao iniciar o motor Python: ' + m.m + '. Verifique a conexão com a internet e recarregue a página.' }
+  else if (m.t === 'done') { pend[m.id](m.out); delete pend[m.id] }
+};
+const call = (msg, xfer = []) => new Promise(res => { const id = ++seq; pend[id] = res; worker.postMessage({ ...msg, id }, xfer) });
+const blobURL = (buf, type) => URL.createObjectURL(new Blob([buf], { type }));
+const MIME = { xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', zip: 'application/zip', json: 'application/json' };
+
+$('#b_proc').onclick = async () => {
+  const e = $('#f_e').files[0], m = $('#m1'); m.className = 'msg';
+  if (!e) { m.textContent = 'Selecione o PDF do Espelho.'; m.classList.add('err'); return }
+  $('#b_proc').disabled = true; m.dataset.busy = '1'; m.textContent = 'Lendo o PDF…';
+  const be = await e.arrayBuffer();
+  const o = await call({ t: 'extrair', pdf: be, nome: e.name }, [be]);
+  delete m.dataset.busy; $('#b_proc').disabled = false;
+  if (!o.ok) { m.textContent = o.erro; m.classList.add('err'); console.error(o.detalhe); return }
+  m.textContent = ''; const r = o.res;
+  const kv = Object.entries(r.empresa).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<b>${esc(k)}</b><span>${esc(k.includes('(R$)') ? R(v) : v)}</span>`);
+  kv.push(`<b>Total do programa</b><span>${esc(R(r.total_programa))}</span>`);
+  $('#resumo').innerHTML = kv.join('');
+  const v = r.validacoes;
+  $('#pills').innerHTML = Object.entries(r.contagens).map(([k, n]) => `<span class="pill">${esc(k)}: ${esc(n)}</span>`).join('') +
+    `<span class="pill ok">${v.ok} de ${v.total} conferências OK</span>` + (v.divergentes.length ? `<span class="pill er">${v.divergentes.length} divergência(s)</span>` : '') + (v.revisar.length ? `<span class="pill wn">${v.revisar.length} para revisar</span>` : '');
+  $('#alertas').innerHTML = v.divergentes.map(a => `<div class="al c"><b>Divergente</b> · ${esc(a.relacionado)} — ${esc(a.verificacao)} (esperado ${esc(R(a.esperado))}, calculado ${esc(R(a.calculado))})</div>`).join('') +
+    v.revisar.map(a => `<div class="al"><b>Revisar</b> · ${esc(a.relacionado)} — ${esc(a.status)}</div>`).join('') +
+    (!v.divergentes.length && !v.revisar.length ? '<div class="al ok">Todas as somas conferem: RH + terceiros por projeto, total do programa, incentivos e relatório de preenchimento.</div>' : '');
+  $('#tb_proj').innerHTML = '<tr><th>Nº</th><th>Título</th><th class="n">RH</th><th class="n">Terceiros</th><th class="n">Total</th></tr>' +
+    r.projetos.map(p => `<tr><td>${esc(p.numero)}</td><td>${esc(p.titulo)}</td><td class="n">${esc(R(p.rh))}</td><td class="n">${esc(R(p.terceiros))}</td><td class="n">${esc(R(p.valor))}</td></tr>`).join('');
+  $('#dl_x').href = blobURL(o.xlsx, MIME.xlsx); $('#dl_c').href = blobURL(o.zip, MIME.zip); $('#dl_j').href = blobURL(o.json, MIME.json);
+  hasData = true; sync(); $('#p2').classList.remove('hide'); step(2); $('#p2').scrollIntoView({ behavior: 'smooth' });
+};
+
+$('#b_imp').onclick = async () => {
+  const f = $('#f_x').files[0], m = $('#m3'); m.className = 'msg'; $('#issues').innerHTML = '';
+  if (!f) { m.textContent = 'Selecione a planilha (.xlsx, .zip ou .json).'; m.classList.add('err'); return }
+  m.textContent = 'Validando…'; const bx = await f.arrayBuffer();
+  const o = await call({ t: 'importar', buf: bx, nome: f.name }, [bx]);
+  if (!o.ok) { m.textContent = o.erro; m.classList.add('err'); console.error(o.detalhe); return }
+  const mk = o.marcados;
+  m.textContent = o.pode_gerar ? `Planilha válida. Marcados para o Word: ${mk.projetos} projeto(s), ${mk.terceiros} terceiro(s), ${mk.rh} profissional(is) de RH.` : 'Corrija os itens bloqueantes e reenvie.';
+  $('#issues').innerHTML = [...o.bloqueios.map(i => `<div class="iss b"><b>Bloqueio</b> · ${esc(i.local)}: ${esc(i.msg)}</div>`), ...o.avisos.map(i => `<div class="iss a"><b>Aviso</b> · ${esc(i.local)}: ${esc(i.msg)}</div>`)].join('');
+  hasData = o.pode_gerar || hasData; sync(); step(3);
+};
+
+$('#b_gen').onclick = async () => {
+  $('#b_gen').disabled = true; const m = $('#m3'); m.className = 'msg'; m.textContent = 'Gerando o Word…';
+  const mf = $('#f_m').files[0], mb = mf ? await mf.arrayBuffer() : null;
+  const o = await call({ t: 'gerar', modelo: mb, todos: $('#c_todos').checked }, mb ? [mb] : []); sync();
+  if (!o.ok) { m.textContent = o.erro; m.classList.add('err'); console.error(o.detalhe); return }
+  m.textContent = '';
+  const r = o.relatorio;
+  const list = a => a.length ? `<ul>${a.slice(0, 25).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  $('#rel').innerHTML = `<p><b>${r.projetos}</b> projeto(s) e <b>${r.itens}</b> item(ns) gerados.</p>` +
+    (r.avisos.length ? `<div class="iss a"><b>Avisos</b>${list(r.avisos)}</div>` : '') + (r.limites.length ? `<div class="iss b"><b>Limite de caracteres excedido</b>${list(r.limites)}</div>` : '') +
+    (r.marcadores_restantes.length ? `<div class="iss a"><b>${r.marcadores_restantes.length} marcador(es) amarelo(s) ainda sem preenchimento</b>${list(r.marcadores_restantes)}</div>` : '<div class="al ok">Nenhum marcador amarelo restante.</div>') +
+    (r.secoes_removidas.length ? `<p class="muted">Seções do modelo sem itens contestados (removidas): ${esc(r.secoes_removidas.length)}.</p>` : '');
+  $('#dl_w').href = blobURL(o.docx, MIME.docx); $('#p4').classList.remove('hide'); step(4); $('#p4').scrollIntoView({ behavior: 'smooth' });
+};
+
+$('#b_rh').onclick = async () => {
+  $('#b_rh').disabled = true; const o = await call({ t: 'rh' }); sync();
+  if (!o.ok) { $('#m3').textContent = o.erro; $('#m3').classList.add('err'); return }
+  const a = document.createElement('a'); a.href = blobURL(o.xlsx, MIME.xlsx); a.download = 'FI_DocFlow_planilha_RH.xlsx'; document.body.appendChild(a); a.click(); a.remove();
+};

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FI Doc Flow · FI Automations</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><a class="home" href="index.html" title="Voltar ao FI Automations"><span class="fi">FI</span><span class="au">Automations</span></a><span class="sep">/</span><span class="badge">FI Doc Flow</span><span class="sub">Contestação de parecer – Lei do Bem</span></header>
+<main>
+<div class="priv">🔒 Tudo roda no seu navegador: o PDF e as planilhas não são enviados a nenhum servidor.</div>
+<div id="boot">Iniciando…</div>
+<ol class="steps"><li id="s1" class="on">1 · Enviar o Espelho</li><li id="s2">2 · Baixar os dados</li><li id="s3">3 · Reenviar planilha revisada</li><li id="s4">4 · Baixar Word</li></ol>
+
+<section id="p1" class="card">
+  <h2>Envie o Espelho do FormP&amp;D</h2>
+  <p class="muted">PDF com texto selecionável (recibo de entrega do formulário). Funciona com o espelho de qualquer empresa: a leitura é feita pela estrutura do formulário, não por posições fixas.</p>
+  <label class="drop"><b>Espelho FormP&amp;D (PDF)</b><span id="n_e">Selecionar PDF…</span><input type="file" id="f_e" accept=".pdf,application/pdf"></label>
+  <button class="btn" id="b_proc" disabled>Extrair dados do Espelho</button><div id="m1" class="msg"></div>
+</section>
+
+<section id="p2" class="card hide">
+  <h2>Dados extraídos</h2>
+  <div id="resumo" class="kv"></div>
+  <div id="pills" class="pills"></div>
+  <div id="alertas"></div>
+  <h3>Projetos</h3><div class="scroll"><table class="t" id="tb_proj"></table></div>
+  <h3>Baixar os dados</h3>
+  <p class="muted">Escolha o formato. Os três contêm os mesmos dados e qualquer um pode ser reenviado na etapa 3 depois de revisado. Preencha as colunas em âmbar (incluir no Word, glosado, aprovado, contestação e justificativa) e os campos do Resumo.</p>
+  <a class="btn" id="dl_x" href="#" download="FI_DocFlow_dados.xlsx">⬇ Excel (.xlsx)</a>
+  <a class="btn alt" id="dl_c" href="#" download="FI_DocFlow_dados_csv.zip">⬇ CSV (.zip)</a>
+  <a class="btn alt" id="dl_j" href="#" download="FI_DocFlow_dados.json">⬇ JSON</a>
+</section>
+
+<section id="p3" class="card">
+  <h2>Reenviar planilha revisada</h2>
+  <p class="muted">Aceita o .xlsx, o .zip de CSVs ou o .json baixados acima. Se preferir, gere o Word direto dos dados extraídos (modo teste).</p>
+  <label class="drop"><b>Planilha revisada (.xlsx, .zip ou .json)</b><span id="n_x">Selecionar arquivo…</span><input type="file" id="f_x" accept=".xlsx,.zip,.json"></label>
+  <label class="drop"><b>Modelo Word próprio (opcional)</b><span id="n_m">Usar o modelo base…</span><input type="file" id="f_m" accept=".docx"></label>
+  <button class="btn" id="b_imp" disabled>Validar planilha</button><div id="m3" class="msg"></div>
+  <div id="issues"></div>
+  <label class="chk"><input type="checkbox" id="c_todos"> Incluir todos os projetos e itens (modo teste – ignora a coluna “Incluir no Word”)</label>
+  <div class="row" id="acts">
+    <button class="btn ok" id="b_gen" disabled>Gerar Word</button>
+    <button class="btn alt sm" id="b_rh" disabled title="Planilha só com os profissionais de RH (dados do Espelho + o que já foi preenchido)">⬇ Baixar planilha RH preenchida</button>
+  </div>
+</section>
+
+<section id="p4" class="card hide"><h2>Documento gerado</h2><div id="rel"></div>
+  <a class="btn ok" id="dl_w" href="#" download="Contestacao_FI_DocFlow.docx">⬇ Baixar Word</a>
+  <p class="muted">Ao abrir no Word, aceite a atualização dos campos para atualizar o sumário e a numeração das tabelas.</p></section>
+</main>
+<script src="docflow.js"></script></body></html>

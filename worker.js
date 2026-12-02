@@ -1,4 +1,4 @@
-// Executa o motor Python (Pyodide) fora da thread da página.
+// Executa o motor Python (Pyodide) fora da thread da página. 100% estático: funciona no GitHub Pages.
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 importScripts(PYODIDE + "pyodide.js");
 let py, ready;
@@ -16,11 +16,12 @@ await micropip.install(["et-xmlfile", "charset-normalizer", "openpyxl==3.1.5", "
   say("Carregando o FI DocFlow…");
   const files = await (await fetch("py/files.json")).json();
   py.FS.mkdirTree("/pkg/docflow");
-  for (const f of files) {
-    const txt = await (await fetch("py/" + f)).text();
-    py.FS.writeFile("/pkg/" + f, txt);
-  }
+  for (const f of files) py.FS.writeFile("/pkg/" + f, await (await fetch("py/" + f)).text());
+  py.FS.mkdirTree("/pkg/model");
+  const modelo = await (await fetch("model/modelo_contestacao.docx")).arrayBuffer();   // modelo Word base (binário)
+  py.FS.writeFile("/pkg/model/modelo_contestacao.docx", new Uint8Array(modelo));
   py.runPython("import sys; sys.path.insert(0, '/pkg'); import bridge");
+  py.globals.set("REPORT", m => say(m));
   say("Pronto.");
 }
 ready = init().catch(e => postMessage({ t: "fatal", m: String(e) }));
@@ -33,19 +34,23 @@ onmessage = async ev => {
   try {
     await ready;
     let out = {}, xfer = [];
-    if (m.t === "processar") {
+    if (m.t === "extrair") {
       py.runPython("bridge.reset()");
-      put("espelho.pdf", m.espelho); put("parecer.pdf", m.parecer);
-      py.globals.set("NE", m.ne); py.globals.set("NP", m.np);
-      out = JSON.parse(py.runPython("bridge.processar(NE, NP)"));
-      if (out.ok) { out.xlsx = get("planilha.xlsx"); xfer.push(out.xlsx); }
+      put("espelho.pdf", m.pdf); py.globals.set("NE", m.nome);
+      out = JSON.parse(py.runPython("bridge.extrair(NE, REPORT)"));
+      if (out.ok) { out.xlsx = get("dados.xlsx"); out.zip = get("dados_csv.zip"); out.json = get("dados.json"); xfer.push(out.xlsx, out.zip, out.json); }
     } else if (m.t === "importar") {
-      put("revisada.xlsx", m.xlsx);
-      out = JSON.parse(py.runPython("bridge.importar()"));
+      const ext = (m.nome.match(/\.[A-Za-z0-9]+$/) || [".xlsx"])[0].toLowerCase();
+      put("revisada" + ext, m.buf); py.globals.set("NF", m.nome);
+      out = JSON.parse(py.runPython("bridge.importar(NF)"));
     } else if (m.t === "gerar") {
       if (m.modelo) put("modelo.docx", m.modelo);
-      out = JSON.parse(py.runPython("bridge.gerar()"));
+      py.globals.set("TODOS", !!m.todos); py.globals.set("TM", !!m.modelo);
+      out = JSON.parse(py.runPython("bridge.gerar(TODOS, TM)"));
       if (out.ok) { out.docx = get("contestacao.docx"); xfer.push(out.docx); }
+    } else if (m.t === "rh") {
+      out = JSON.parse(py.runPython("bridge.rh()"));
+      if (out.ok) { out.xlsx = get("planilha_rh.xlsx"); xfer.push(out.xlsx); }
     }
     postMessage({ t: "done", id: m.id, out }, xfer);
   } catch (e) {

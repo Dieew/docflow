@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FI Automations</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css">
+<style>.soon{max-width:520px;text-align:center}.soon h1{font-size:30px;margin:0 0 10px;color:#3b3c40}.soon p{color:var(--mu);line-height:1.6}.back{display:inline-block;margin-top:22px;font-weight:700;color:var(--indigo);text-decoration:none}</style>
+</head><body>
+<main class="hub"><div class="soon">
+  <div class="wordmark" style="margin-bottom:26px"><span class="fi" style="font-size:44px">FI</span><span class="auto" style="font-size:26px">Automations</span></div>
+  <h1 id="nome">Ferramenta</h1>
+  <p>Esta ferramenta ainda está em construção e será disponibilizada em breve neste hub.</p>
+  <a class="back" href="index.html">← Voltar ao FI Automations</a>
+</div></main>
+<script>
+const n={planilhamentos:"Planilhamentos",dossies:"Dossiês",clientes:"Clientes"};
+const t=new URLSearchParams(location.search).get("t");document.getElementById("nome").textContent=n[t]||"Ferramenta";document.title=(n[t]||"Ferramenta")+" · FI Automations";
+</script></body></html>
