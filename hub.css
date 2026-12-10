@@ -23,3 +23,5 @@ body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans","Inte
 .divider{width:680px;max-width:80%;height:1px;background:var(--line);margin-top:76px}
 @media(max-width:1020px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}.wordmark .fi{font-size:52px}.wordmark .auto{font-size:30px}.brand{margin-bottom:40px}.card p{min-height:0}}
+.card:focus-within .go{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

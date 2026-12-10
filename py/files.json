@@ -1,1 +1,1 @@
-["bridge.py", "docflow/__init__.py", "docflow/espelho_mcti.py", "docflow/dados.py", "docflow/word_mcti.py"]
+["bridge.py", "docflow/__init__.py", "docflow/espelho_mcti.py", "docflow/dados.py", "docflow/word_mcti.py", "docflow/mover.py", "docflow/situacao.py", "docflow/cronograma.py", "docflow/prestacao.py", "docflow/documentos.py"]

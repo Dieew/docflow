@@ -79,3 +79,199 @@ def rh():
         return json.dumps({"ok": True})
     except Exception:
         return json.dumps({"ok": False, "erro": "Falha ao gerar a planilha de RH.", "detalhe": traceback.format_exc()[-800:]})
+
+
+# ---------------------------------------------------------------- MOVER
+from docflow import mover
+mover.TEMPLATE = "/pkg/model/mover_relatorio_template_v3.xlsx" if os.path.exists("/pkg/model") else mover.TEMPLATE
+MV = {"E": None}
+
+
+def mover_modelo(exemplo=False):
+    try:
+        open(W + "/coleta.xlsx", "wb").write(mover.exemplo() if exemplo else mover.montar_coleta())
+        return json.dumps({"ok": True})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao montar a planilha de coleta.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def mover_conferir(nome):
+    try:
+        rows, un, extras = mover.ler_coleta(W + "/mover_in.xlsx")
+        if not rows: return json.dumps({"ok": False, "erro": "Nenhuma empresa encontrada na aba Empresas. Preencha ao menos uma linha."})
+        E = mover.conferir(rows, un); MV["E"] = E
+        emp = [{"nome": e["nome"], "arquivo": e["arquivo"], "erros": e["erros"], "avisos": e["avisos"], "pendencias": e["pendencias"], "preenchidas": e["preenchidas"],
+                "unidades": len(e["unidades"]), "linha": e["linha"]} for e in E]
+        return json.dumps({"ok": True, "empresas": emp, "total_verif": len(mover.CHECKS), "colunas_ignoradas": extras[:8]})
+    except Exception as ex:
+        return json.dumps({"ok": False, "erro": str(ex) if isinstance(ex, ValueError) else "Não foi possível abrir a planilha de coleta.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def mover_gerar():
+    try:
+        if not MV["E"]: return json.dumps({"ok": False, "erro": "Confira a planilha de coleta antes de gerar."})
+        z, feitos = mover.gerar_zip(MV["E"]); open(W + "/mover.zip", "wb").write(z)
+        return json.dumps({"ok": True, "arquivos": feitos})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao gerar os arquivos MOVER.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def mover_oficiais(n):
+    try:
+        arq = [(open(W + "/of_%d.name" % i).read(), open(W + "/of_%d.xlsx" % i, "rb").read()) for i in range(n)]
+        b, av = mover.coleta_de_oficiais(arq); open(W + "/coleta.xlsx", "wb").write(b)
+        return json.dumps({"ok": True, "avisos": av})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao ler os arquivos oficiais.", "detalhe": traceback.format_exc()[-800:]})
+
+
+# ---------------------------------------------------------------- MOVER por formulário
+def _row(d):
+    r = dict(d.get("valores", {})); r["_linha"] = 1
+    return r
+
+
+def mover_revisar(js):
+    """Confere uma empresa preenchida no formulário. Devolve erros, avisos, pendências e as 19 verificações."""
+    try:
+        d = json.loads(js)
+        E = mover.conferir([_row(d)], [(d["valores"].get("cnpj", ""), u.get("loc", ""), u.get("atv", "")) for u in d.get("unidades", []) if u.get("loc") or u.get("atv")])[0]
+        verif = [{"nome": r, "ok": all(k in E["valores"] for k in ks)} for r, ks in mover.CHECKS]
+        return json.dumps({"ok": True, "erros": E["erros"], "avisos": E["avisos"], "pendencias": E["pendencias"], "verif": verif, "arquivo": E["arquivo"]})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao conferir o relatório.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def mover_arquivo(js, nome_saida="mover.xlsx"):
+    try:
+        d = json.loads(js)
+        E = mover.conferir([_row(d)], [(d["valores"].get("cnpj", ""), u.get("loc", ""), u.get("atv", "")) for u in d.get("unidades", []) if u.get("loc") or u.get("atv")])[0]
+        if E["erros"]: return json.dumps({"ok": False, "erro": "Corrija os erros antes de gerar.", "erros": E["erros"]})
+        open(W + "/" + nome_saida, "wb").write(mover.gerar_arquivo(E))
+        return json.dumps({"ok": True, "arquivo": E["arquivo"]})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao gerar o arquivo MOVER.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def mover_lote(js):
+    try:
+        itens = json.loads(js)
+        E = [mover.conferir([_row(d)], [(d["valores"].get("cnpj", ""), u.get("loc", ""), u.get("atv", "")) for u in d.get("unidades", []) if u.get("loc") or u.get("atv")])[0] for d in itens]
+        z, feitos = mover.gerar_zip(E); open(W + "/lote.zip", "wb").write(z)
+        return json.dumps({"ok": True, "arquivos": feitos, "ignoradas": [e["nome"] for e in E if e["erros"]]})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao gerar o lote.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def mover_abrir():
+    try:
+        d, un = mover.ler_oficial(open(W + "/oficial.xlsx", "rb").read())
+        return json.dumps({"ok": True, "valores": d, "unidades": [{"loc": a, "atv": b} for a, b in un]}, default=str)
+    except Exception as ex:
+        return json.dumps({"ok": False, "erro": str(ex) if isinstance(ex, ValueError) else "Não foi possível ler o arquivo MOVER.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def situacao_ler():
+    try:
+        from docflow import situacao
+        return json.dumps({"ok": True, "dados": situacao.ler(W + "/situacao.pdf")})
+    except ValueError as ex:
+        return json.dumps({"ok": False, "erro": str(ex)})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Não foi possível ler o PDF da situação cadastral.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def aplicar_situacao_resumo(js):
+    """Contestação: preenche no Resumo os campos de endereço/CNPJ que estiverem vazios, a partir da situação cadastral."""
+    try:
+        s = json.loads(js); T = STATE["T"]
+        if T is None: return json.dumps({"ok": False, "erro": "Extraia o Espelho antes."})
+        mapa = {"Razão social para o Word": s.get("razao"), "CNPJ para o Word": s.get("cnpj"), "Logradouro (Rua/Avenida/Estrada)": s.get("logradouro"), "Número": s.get("numero"),
+                "CEP": s.get("cep"), "Cidade": (s.get("municipio") or "").title(), "Estado (UF)": s.get("uf")}
+        n = 0
+        for r in T["Resumo"]:
+            v = mapa.get(r["campo"])
+            if v and not str(r.get("valor", "") or "").strip(): r["valor"] = v; n += 1
+        _write_all(T)
+        return json.dumps({"ok": True, "preenchidos": n})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao aplicar a situação cadastral.", "detalhe": traceback.format_exc()[-800:]})
+
+
+# ---------------------------------------------------------------- Financiamento: Cronograma técnico
+def cronograma(js, logo=None):
+    try:
+        from docflow import cronograma as cr
+        d = json.loads(js)
+        er, av, ats = cr.conferir(d)
+        if er: return json.dumps({"ok": False, "erro": "Corrija os itens antes de gerar.", "erros": er, "avisos": av})
+        rep = cr.gerar(d, W + "/cronograma.xlsx", (W + "/" + logo) if logo else None)
+        return json.dumps({"ok": True, "avisos": rep["avisos"], "atividades": rep["atividades"]})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao gerar o Cronograma técnico.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def cronograma_conferir(js):
+    try:
+        from docflow import cronograma as cr
+        er, av, ats = cr.conferir(json.loads(js))
+        return json.dumps({"ok": True, "erros": er, "avisos": av})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao conferir.", "detalhe": traceback.format_exc()[-800:]})
+
+
+# ---------------------------------------------------------------- Prestação de contas (Finep, BNDES)
+def prestacao_conferir(js):
+    try:
+        from docflow import prestacao as pc
+        C = pc.conferir(json.loads(js)); R = C["res"]
+        return json.dumps({"ok": True, "erros": C["erros"], "avisos": C["avisos"], "res": R})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao conferir a prestação de contas.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def prestacao_xlsx(js):
+    try:
+        from docflow import prestacao as pc
+        d = json.loads(js); C = pc.conferir(d)
+        if C["erros"]: return json.dumps({"ok": False, "erro": "Corrija os itens antes de gerar.", "erros": C["erros"], "avisos": C["avisos"]})
+        data, _ = pc.gerar_xlsx(d)
+        with open(W + "/prestacao.xlsx", "wb") as f: f.write(data)
+        return json.dumps({"ok": True, "avisos": C["avisos"]})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao gerar a planilha.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def prestacao_docx(js):
+    try:
+        from docflow import prestacao as pc
+        d = json.loads(js); C = pc.conferir(d)
+        if C["erros"]: return json.dumps({"ok": False, "erro": "Corrija os itens antes de gerar.", "erros": C["erros"], "avisos": C["avisos"]})
+        data, _ = pc.gerar_docx(d)
+        with open(W + "/prestacao.docx", "wb") as f: f.write(data)
+        return json.dumps({"ok": True, "avisos": C["avisos"]})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao gerar o relatório técnico.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def prestacao_documento(nome, tipo, ctx_js):
+    """Lê um documento de apoio (PDF, XLSX ou CSV) e devolve o que dá para preencher no formulário."""
+    try:
+        from docflow import documentos as dc
+        ext = os.path.splitext(nome)[1].lower() or ".pdf"
+        res = dc.processar(W + "/doc" + ext, nome, tipo or None, json.loads(ctx_js or "{}"))
+        return json.dumps(res, default=str)
+    except ValueError as ex:
+        return json.dumps({"ok": False, "erro": str(ex)})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Não foi possível ler o documento.", "detalhe": traceback.format_exc()[-800:]})
+
+
+def prestacao_conciliar(js):
+    try:
+        from docflow import documentos as dc
+        d = json.loads(js)
+        r = dc.conciliar(d["despesas"], d["pagamentos"], bool(d.get("sobrescrever")))
+        return json.dumps({"ok": True, "itens": r})
+    except Exception:
+        return json.dumps({"ok": False, "erro": "Falha ao conciliar os pagamentos.", "detalhe": traceback.format_exc()[-800:]})
