@@ -56,14 +56,16 @@ const novo = (mod, ant) => {
 };
 let db = { atual: null, itens: [] };
 try { const j = localStorage.getItem(KEY); if (j) db = JSON.parse(j) } catch (e) { }
-const qm = new URLSearchParams(location.search).get('m'); const modUrl = qm && PRC.mods[qm] ? qm : null;
+const QS = new URLSearchParams(location.search), qm = QS.get('m'), modUrl = qm && PRC.mods[qm] ? qm : null, idUrl = QS.get('id'), querNovo = QS.get('novo') === '1';
 db.itens = (db.itens || []).filter(r => r && PRC.mods[r.mod]);
 if (modUrl) { const ex = db.itens.filter(r => r.mod === modUrl).pop(); if (ex) db.atual = ex.id; else { const n = novo(modUrl); db.itens.push(n); db.atual = n.id } }
-if (!db.itens.length) { const n = novo(modUrl || 'finep-sub'); db = { atual: n.id, itens: [n] } }
-if (!db.itens.find(r => r.id === db.atual)) db.atual = db.itens[0].id;
+if (idUrl && db.itens.find(r => r.id === idUrl)) db.atual = idUrl;
+if (!db.itens.find(r => r.id === db.atual)) db.atual = db.itens.length ? db.itens[0].id : null;
+const modDe = (fin, reemb) => Object.keys(PRC.mods).find(k => PRC.mods[k].financiador === fin && !!PRC.mods[k].reemb === !!reemb);
 const cur = () => db.itens.find(r => r.id === db.atual);
 const FIN = () => cur().meta.financiador;
-let tSave; const persist = () => { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(db)); $('#saved').textContent = 'Rascunho salvo' } catch (e) { $('#saved').textContent = 'Não foi possível salvar o rascunho' } }, 350) };
+const nomeDe = r => { const m = MOD(r.mod); return m.curto + (r.ident.empresa ? ', ' + r.ident.empresa : '') + (r.ident.contrato ? ' (' + r.ident.contrato + ')' : '') };
+let tSave; const persist = () => { const c = cur(); if (c) c.upd = Date.now(); clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(db)); $('#saved').textContent = 'Rascunho salvo' } catch (e) { $('#saved').textContent = 'Não foi possível salvar o rascunho' } }, 350) };
 const get = (r, p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), r);
 const set = (r, p, v) => { const a = p.split('.'); let o = r; a.slice(0, -1).forEach(k => { o = o[k] = o[k] || {} }); o[a[a.length - 1]] = v };
 
@@ -117,7 +119,7 @@ const area = (p, rot, tp) => { const v = get(cur(), p) || ''; return `<div class
 
 /* ---------- seções ---------- */
 const SECS = [
-  { id: 'dc', nome: 'Documentos de apoio', tip: 'Anexe notas fiscais, extratos, comprovantes, contrato e planilhas. O motor lê os arquivos aqui no navegador e preenche o formulário; confira tudo antes de gerar.' },
+  { id: 'dc', nome: 'Documentos de apoio', tip: 'Anexe notas fiscais, extratos, comprovantes, contrato e planilhas. O motor lê os arquivos e preenche o formulário; confira tudo antes de gerar.' },
   { id: 'id', nome: 'Identificação', tip: 'Dados do contrato, da empresa e do período desta prestação.' },
   { id: 'ex', nome: 'Execução técnica', tip: 'Atividades do período e o texto do relatório técnico.' },
   { id: 'or', nome: 'Orçamento', tip: 'Rubricas aprovadas e limites. Os valores iniciais são um ponto de partida: ajuste ao contrato.' },
@@ -235,7 +237,7 @@ function viewId() {
   return `<h2>Identificação${tip(SECS[1].tip)}</h2>
   ${blk('Contrato e projeto', fld('ident.contrato') + fld('ident.titulo'), 'c2')}
   ${blk('Empresa', fld('ident.empresa') + fld('ident.cnpj'), 'c2')}
-  ${blk('Prestação de contas', `<div class="f" style="margin-bottom:16px"><label><span>Tipo</span>${tip(PRC.ajuda.tipo)}</label><div class="tipo">${PRC.tipos.map(t => `<label><input type="radio" name="tipo" data-p="ident.tipo" value="${t}" ${I.tipo === t ? 'checked' : ''}>${t}</label>`).join('')}</div></div><div class="fg c3">${fld('ident.numero') + fld('ident.inicio') + fld('ident.fim')}</div>`)}
+  ${blk('Período', fld('ident.numero') + fld('ident.inicio') + fld('ident.fim'), 'c3')}
   ${blk('Valores do contrato', fld('ident.valor_total') + fld('ident.valor_fin') + fld('ident.valor_cp') + fld('ident.liberado') + fld('ident.comprovado_ant'), 'c3')}`;
 }
 function viewEx() {
@@ -283,8 +285,8 @@ function linhaDesp(x, i) {
 }
 function resumoDesp() {
   const r = cur(), C = calc(r);
-  return `<table class="t"><thead><tr><th>Rubrica</th><th class="n">Aprovado</th><th class="n">Executado</th><th class="n">Saldo</th><th></th></tr></thead><tbody>${C.linhas.map(l => { const ex = l.exec_fin - l.aprov_fin > 0.005; return `<tr><td>${esc(l.nome)}</td><td class="n">${brl(l.aprov_fin)}</td><td class="n">${brl(l.exec_fin)}</td><td class="n">${brl(l.saldo_fin)}</td><td>${ex ? '<span class="tag-s wn">Excede</span>' : ''}</td></tr>` }).join('')}
-  <tr><td><b>Total</b></td><td class="n"><b>${brl(C.tot.aprov_fin)}</b></td><td class="n"><b>${brl(C.tot.exec_fin)}</b></td><td class="n"><b>${brl(C.tot.saldo_fin)}</b></td><td></td></tr></tbody></table>`;
+  return `<div class="scroll2"><table class="t"><thead><tr><th>Rubrica</th><th class="n">Aprovado</th><th class="n">Executado</th><th class="n">Saldo</th><th></th></tr></thead><tbody>${C.linhas.map(l => { const ex = l.exec_fin - l.aprov_fin > 0.005; return `<tr><td>${esc(l.nome)}</td><td class="n">${brl(l.aprov_fin)}</td><td class="n">${brl(l.exec_fin)}</td><td class="n">${brl(l.saldo_fin)}</td><td>${ex ? '<span class="tag-s wn">Excede</span>' : ''}</td></tr>` }).join('')}
+  <tr><td><b>Total</b></td><td class="n"><b>${brl(C.tot.aprov_fin)}</b></td><td class="n"><b>${brl(C.tot.exec_fin)}</b></td><td class="n"><b>${brl(C.tot.saldo_fin)}</b></td><td></td></tr></tbody></table></div>`;
 }
 let pasteAberto = false;
 function viewDe() {
@@ -333,16 +335,31 @@ function side() {
   $('#side').innerHTML = st.map(({ s, st }) => `<button data-s="${s.id}" class="${s.id === secAtual ? 'on ' : ''}${st.ok ? 'ok' : st.parte ? 'part' : ''}"><span class="dot">${st.ok ? ico('check') : ''}</span><span class="tt">${s.nome}<small>${st.txt}</small></span></button>`).join('') +
     `<div class="prog">${n} de ${SECS.length} etapas<span class="bar-v"><i style="width:${Math.round(n / SECS.length * 100)}%"></i></span></div>`;
   $('#side').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.s));
+  window.UI && UI.slide($('#side'));
+}
+function segSet(el, itens, val) { // reaproveita os botões para o indicador deslizar entre as opções
+  const chave = itens.map(x => x[0] + x[1]).join('|');
+  if (el.dataset.k !== chave) { el.innerHTML = itens.map(([v, t]) => `<button type="button" role="radio" data-v="${esc(v)}">${esc(t)}</button>`).join(''); el.dataset.k = chave; const i = el.querySelector(':scope > .ind'); if (i) i.remove() }
+  el.querySelectorAll('button').forEach(b => { const on = b.dataset.v === String(val); b.classList.toggle('on', on); b.setAttribute('aria-checked', on) });
+  window.UI && UI.seg(el);
+}
+function ctx() {
+  const r = cur(), m = MOD(r.mod);
+  segSet($('#sg_f'), [['Finep', 'Finep'], ['BNDES', 'BNDES']], m.financiador);
+  segSet($('#sg_r'), [['0', m.financiador === 'Finep' ? 'Subvenção' : 'Não reembolsável'], ['1', 'Reembolsável']], m.reemb ? 1 : 0);
+  segSet($('#sg_t'), PRC.tipos.map(t => [t, t]), r.ident.tipo || '');
+  $('#ctx_tip').innerHTML = tip(m.tip);
 }
 function topo() {
   const r = cur(), m = MOD(r.mod);
-  $('#h_mod').textContent = m.nome; $('#p_mod').textContent = 'Prestação de contas'; $('#crumb_mod').textContent = m.curto; document.title = 'Prestação de contas, ' + m.curto + ', FI Doc Flow';
-  $('#sel').innerHTML = db.itens.map(x => `<option value="${x.id}" ${x.id === db.atual ? 'selected' : ''}>${esc(MOD(x.mod).curto)}${x.ident.empresa ? ', ' + esc(x.ident.empresa) : ''}${x.ident.contrato ? ' (' + esc(x.ident.contrato) + ')' : ''}</option>`).join('');
-  const sm = $('#s_mod'); if (!sm.options.length) sm.innerHTML = Object.entries(PRC.mods).map(([k, v]) => `<option value="${k}">${esc(v.nome)}</option>`).join(''); if (!sm.dataset.set) { sm.value = r.mod; sm.dataset.set = 1 }
+  $('#h_mod').textContent = 'Prestação de contas'; $('#p_mod').textContent = m.curto; document.title = 'Prestação de contas, ' + m.curto + ', FI Doc Flow';
+  $('#sel').innerHTML = db.itens.map(x => `<option value="${x.id}" ${x.id === db.atual ? 'selected' : ''}>${esc(nomeDe(x))}</option>`).join('');
+  ctx();
 }
 function navHtml() { const i = SECS.findIndex(s => s.id === secAtual), a = SECS[i - 1], b = SECS[i + 1];
   return `<div class="nav2"><div>${a ? `<button class="btn ghost" data-s="${a.id}">Voltar: ${a.nome}</button>` : ''}</div><div>${b ? `<button class="btn" data-s="${b.id}">Continuar: ${b.nome}</button>` : ''}</div></div>` }
 function render(manter) {
+  if (!cur()) return;
   const y = window.scrollY, foco = document.activeElement && document.activeElement.id, ss = document.activeElement && document.activeElement.selectionStart;
   $('#pane').innerHTML = VIEWS[secAtual]() + navHtml(); topo(); side();
   $('#pane').querySelectorAll('[data-s]').forEach(b => b.onclick = () => go(b.dataset.s));
@@ -350,7 +367,7 @@ function render(manter) {
 }
 async function go(id) { secAtual = id; render(); window.scrollTo({ top: 0 }); if (id === 'rv') await conferir() }
 async function conferir() { if (!ready) return; const o = await call({ t: 'prc_conferir', json: JSON.stringify(payload()) }); if (o.ok) { revisao = o; if (secAtual === 'rv') render(true); side() } }
-const payload = () => { const { docs, pagamentos, ...r } = cur(); return r };
+const payload = () => { const { docs, pagamentos, upd, ...r } = cur(); return r };
 
 /* ---------- eventos (delegados) ---------- */
 function live() { // atualiza só o que depende dos números, sem refazer a tela e sem perder o foco
@@ -430,13 +447,84 @@ async function gerar(tipo, k, prefixo, ext) {
   const o = await call({ t: tipo, json: JSON.stringify(payload()) });
   if (!o.ok) { m.textContent = o.erro + (o.erros ? ' ' + o.erros.join(' ') : ''); m.className = 'msg err'; console.error(o.detalhe); window.UI && UI.toast(o.erro, 'er'); return }
   const nome = prefixo + MOD(r.mod).financiador + '_' + ((r.ident.contrato || 'contrato').replace(/[^\w.-]+/g, '_')) + '_' + (r.ident.tipo || '') + ext;
-  save(o[k], nome, MIME[k]); m.textContent = nome + ' gerado.'; m.style.color = 'var(--ok)';
+  save(o[k], nome, MIME[k]); m.className = 'msg okm'; m.innerHTML = ico('check') + esc(nome + ' gerado.');
 }
 
+/* ---------- troca de financiador e modalidade na própria tela ---------- */
+function trocarMod(id) {
+  const r = cur(), velho = MOD(r.mod), m = MOD(id); if (!m || id === r.mod) return;
+  const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  Object.keys(m.limites).forEach(k => { if (String(r.limites[k] ?? '') === String(velho.limites[k] ?? '')) r.limites[k] = m.limites[k] });
+  const rubOk = !r.despesas.length && igual(r.rubricas.map(x => [x.nome, x.grupo, x.fin, x.cp]), velho.rubricas.map(([n, g]) => [n, g, '', '']));
+  if (rubOk) r.rubricas = m.rubricas.map(([nome, grupo]) => ({ nome, grupo, fin: '', cp: '' }));
+  const anOk = igual(r.anexos.map(x => [x.nome, x.ok]), velho.anexos.map(n => [n, false]));
+  if (anOk) r.anexos = m.anexos.map(nome => ({ nome, ok: false }));
+  if (velho.financiador !== m.financiador) { r.despesas.forEach(d => { if (d.fonte === velho.financiador) d.fonte = m.financiador }); if (r.padrao.fonte === velho.financiador) r.padrao.fonte = m.financiador }
+  r.mod = id; r.meta = { nome: m.nome, financiador: m.financiador, reemb: m.reemb }; revisao = null; persist(); render(true);
+  window.UI && UI.toast(m.curto + (rubOk && anOk ? '. Rubricas, limites e checklist atualizados.' : '. Rubricas e checklist que você editou foram mantidos.'));
+}
+$('#ctx').addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]'); if (!b || !cur()) return; const r = cur(), m = MOD(r.mod), g = b.parentElement.id;
+  if (g === 'sg_f') trocarMod(modDe(b.dataset.v, m.reemb));
+  else if (g === 'sg_r') trocarMod(modDe(m.financiador, b.dataset.v === '1'));
+  else if (g === 'sg_t') { r.ident.tipo = b.dataset.v; revisao = null; persist(); render(true) }
+});
+
 /* ---------- barra superior ---------- */
-$('#sel').onchange = e => { db.atual = e.target.value; secAtual = 'dc'; revisao = null; Object.keys(erros).forEach(k => delete erros[k]); persist(); render() };
-$('#b_new').onclick = () => { const n = novo($('#s_mod').value); db.itens.push(n); db.atual = n.id; secAtual = 'dc'; revisao = null; persist(); render(); window.UI && UI.toast('Nova prestação criada.') };
+$('#sel').onchange = e => { db.atual = e.target.value; secAtual = 'dc'; revisao = null; Object.keys(erros).forEach(k => delete erros[k]); history.replaceState(null, '', location.pathname + '?id=' + db.atual); persist(); render() };
 let delArmado = false;
 $('#b_del').onclick = e => { const b = e.currentTarget; if (!delArmado) { delArmado = true; b.lastChild.textContent = 'Confirmar exclusão'; setTimeout(() => { delArmado = false; b.lastChild.textContent = 'Excluir' }, 4000); return }
-  delArmado = false; b.lastChild.textContent = 'Excluir'; db.itens = db.itens.filter(r => r.id !== db.atual); if (!db.itens.length) db.itens.push(novo(modUrl || 'finep-sub')); db.atual = db.itens[0].id; revisao = null; persist(); render() };
+  delArmado = false; b.lastChild.textContent = 'Excluir'; db.itens = db.itens.filter(r => r.id !== db.atual); db.atual = db.itens.length ? db.itens[0].id : null; revisao = null;
+  try { localStorage.setItem(KEY, JSON.stringify(db)) } catch (x) { } if (db.atual) render(); else wzAbrir() };
+
+/* ---------- assistente de início ---------- */
+const WZ = { i: 0, e: {}, dir: 1 };
+const WZ_P = [
+  { k: 'fin', t: 'Qual é o financiador?', op: () => [['Finep', 'Finep', 'Financiadora de Estudos e Projetos'], ['BNDES', 'BNDES', 'Banco Nacional de Desenvolvimento Econômico e Social']] },
+  { k: 'reemb', t: 'Qual é a modalidade?', op: e => [['0', e.fin === 'BNDES' ? 'Não reembolsável' : 'Subvenção', 'Recurso sem devolução'], ['1', 'Reembolsável', 'Financiamento com devolução']] },
+  { k: 'tipo', t: 'Qual é o tipo de prestação?', op: () => [['Parcial', 'Parcial', 'Acompanha cada liberação'], ['Final', 'Final', 'Encerra o projeto']] },
+];
+function wzAbrir() {
+  WZ.i = 0; WZ.e = {}; WZ.dir = 1; const w = $('#wz'); w.classList.remove('hide', 'fim', 'out'); wzDesenhar(true); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('in')));
+  document.body.style.overflow = 'hidden';
+}
+function wzDesenhar(foco) {
+  const p = WZ_P[WZ.i], ops = p.op(WZ.e), sel = WZ.e[p.k], ultimo = WZ.i === WZ_P.length - 1, pct = Math.round(((WZ.i + (sel != null ? 1 : .25)) / WZ_P.length) * 100);
+  $('#wz').innerHTML = `<div class="wt"><button class="x" type="button" id="wz_x" aria-label="Fechar">${ico('x')}</button><div class="trk" role="progressbar" aria-valuemin="0" aria-valuemax="${WZ_P.length}" aria-valuenow="${WZ.i}"><i style="--p:${pct}%"></i></div></div>
+  <div class="wb"><div class="ws ${WZ.dir < 0 ? 'back' : ''}"><h2>${p.t}</h2><div class="ops" role="radiogroup" aria-label="${esc(p.t)}">${ops.map(([v, t, d], i) => `<button type="button" class="op ${sel === v ? 'sel' : ''}" role="radio" aria-checked="${sel === v}" data-v="${esc(v)}"><kbd>${i + 1}</kbd><b>${esc(t)}</b><small>${esc(d)}</small></button>`).join('')}</div></div></div>
+  <div class="wf"><div>${WZ.i ? '<button class="btn ghost" type="button" id="wz_b">Voltar</button>' : '<span></span>'}<button class="btn" type="button" id="wz_n" ${sel == null ? 'disabled' : ''}>${ultimo ? 'Criar prestação' : 'Continuar'}</button></div></div>`;
+  if (foco) { const o = $('#wz .op.sel') || $('#wz .op'); o && o.focus({ preventScroll: true }) }
+}
+function wzEscolher(v) { const p = WZ_P[WZ.i]; WZ.e[p.k] = v; const antes = $('#wz .ws'); WZ.dir = 1;
+  $('#wz').querySelectorAll('.op').forEach(o => { const on = o.dataset.v === v; o.classList.toggle('sel', on); o.setAttribute('aria-checked', on) });
+  $('#wz_n').disabled = false; $('#wz .trk i').style.setProperty('--p', Math.round(((WZ.i + 1) / WZ_P.length) * 100) + '%'); $('#wz_n').focus({ preventScroll: true }) }
+function wzAvancar() {
+  const p = WZ_P[WZ.i]; if (WZ.e[p.k] == null) return;
+  if (WZ.i < WZ_P.length - 1) { WZ.i++; WZ.dir = 1; wzDesenhar(true); return }
+  const m = modDe(WZ.e.fin, WZ.e.reemb === '1'), n = novo(m); n.ident.tipo = WZ.e.tipo; db.itens.push(n); db.atual = n.id; secAtual = 'dc'; revisao = null;
+  try { localStorage.setItem(KEY, JSON.stringify(db)) } catch (x) { } history.replaceState(null, '', location.pathname + '?id=' + n.id); render();
+  const w = $('#wz'); w.classList.add('fim'); const M = MOD(m);
+  w.innerHTML = `<div class="wb"><div class="dn"><div class="ck"><svg viewBox="0 0 64 64"><path d="M14 33l12 12 24-26"/></svg></div><h2>Prestação criada</h2><div class="chs"><span>${esc(M.financiador)}</span><span>${esc(WZ.e.reemb === '1' ? 'Reembolsável' : M.financiador === 'BNDES' ? 'Não reembolsável' : 'Subvenção')}</span><span>${esc(WZ.e.tipo)}</span></div><button class="btn" type="button" id="wz_go" style="margin-top:14px">Preencher agora</button></div></div>`;
+  $('#wz_go').focus({ preventScroll: true }); setTimeout(() => wzFechar(true), 1700);
+}
+function wzFechar(ok) {
+  const w = $('#wz'); if (w.classList.contains('hide')) return;
+  if (!ok && !cur()) { location.href = 'docflow.html'; return }
+  w.classList.add('out'); w.classList.remove('in'); document.body.style.overflow = '';
+  setTimeout(() => { w.classList.add('hide'); w.classList.remove('out', 'fim'); w.innerHTML = '' }, 520);
+  if (QS.get('novo')) history.replaceState(null, '', location.pathname + (cur() ? '?id=' + db.atual : ''));
+}
+$('#b_new').onclick = () => wzAbrir();
+$('#wz').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('op')) wzEscolher(b.dataset.v); else if (b.id === 'wz_n') wzAvancar(); else if (b.id === 'wz_b') { WZ.i--; WZ.dir = -1; wzDesenhar(true) } else if (b.id === 'wz_x') wzFechar(false); else if (b.id === 'wz_go') wzFechar(true);
+});
+document.addEventListener('keydown', e => {
+  const w = $('#wz'); if (w.classList.contains('hide') || w.classList.contains('fim')) return;
+  if (e.key === 'Escape') { e.preventDefault(); wzFechar(false) }
+  else if (/^[1-9]$/.test(e.key) && !e.metaKey && !e.ctrlKey) { const o = w.querySelectorAll('.op')[+e.key - 1]; if (o) { e.preventDefault(); wzEscolher(o.dataset.v) } }
+  else if (e.key === 'Enter' && !e.target.closest('.op')) { const n = $('#wz_n'); if (n && !n.disabled) { e.preventDefault(); wzAvancar() } }
+  else if (e.key === 'Tab') { const f = [...w.querySelectorAll('button:not([disabled])')]; if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus() } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus() } }
+}, true);
 render();
+if (!cur() || querNovo) wzAbrir();

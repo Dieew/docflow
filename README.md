@@ -1,21 +1,21 @@
 # FI Automations (GitHub Pages)
 
-Hub de ferramentas da FI. Site 100% estático: o motor Python roda **dentro do navegador** (Pyodide). PDFs, planilhas e Word **não saem do computador** do consultor; não há servidor, banco de dados nem login.
+Hub de ferramentas da FI. Site 100% estático: o motor Python roda **dentro do navegador** (Pyodide); não há servidor, banco de dados nem login.
 
 | Página | O que é |
 |---|---|
-| `index.html` | Tela principal **FI Automations** (4 cards: Planilhamentos, Dossiês, Clientes, FI Doc Flow) |
-| `docflow.html` | **FI Doc Flow, hub de modelos**: gerador de contestação em destaque, planilhas automáticas (MOVER, Cronograma técnico) e catálogo com busca, áreas, versão e status, detalhes e calculadora de impacto (`modelos.js` = catálogo de exemplo, fictício) |
+| `index.html`, `hub.css` | **FI Automations**, tela inicial com os quatro cards (Planilhamentos, Dossiês, Clientes, FI Doc Flow) |
+| `docflow.html` | **FI Doc Flow**: ferramentas em dois grupos (Incentivos: Contestação, Relatório anual MOVER; Financiamentos: Cronograma técnico e Prestação de contas, ambos Finep e BNDES) e **Biblioteca** de modelos em pastas, com busca (`lib.css`, `lib.js`, `modelos.js`) |
+| `contestacao.html` | **Contestação**: Espelho (PDF) → dados (Excel / CSV) → planilha revisada → Word de contestação |
 | `mover.html` | **Relatório anual MOVER**: formulário na plataforma → arquivo oficial `MOVER_[CNPJ]_[ANO].xlsx` |
-| `cronograma.html` | **Prestação de contas, Cronograma técnico** (financiamento): formulário → planilha no layout do modelo |
-| `prestacao.html?m=...` | **Prestação de contas** (Finep subvenção, Finep reembolsável, BNDES não reembolsável, BNDES reembolsável): leitura de documentos de apoio, demonstrativo de despesas por rubrica, conferência, planilha e relatório técnico |
-| `contestacao.html` | Primeiro modelo com preenchimento automático: Espelho (PDF) → dados (Excel / CSV) → planilha revisada → Word de contestação |
-| `ui.js`, `favicon.svg` | Avisos de sucesso, progresso de carregamento do motor e ícone do site |
-| `style.css`, `tip.js` | Estilo compartilhado das telas internas e as dicas que aparecem ao passar o mouse (qualquer elemento com `data-tip`; também abrem com foco do teclado e com toque) |
+| `cronograma.html` | **Cronograma técnico** (financiamento): formulário → planilha no layout do modelo |
+| `prestacao.html` | **Prestação de contas**, uma só ferramenta para Finep e BNDES (subvenção/não reembolsável e reembolsável). Assistente de início de três perguntas; financiador, modalidade e tipo podem ser trocados na própria tela |
+| `theme.css`, `fonts/` | Sistema visual (tokens, tipografia Inter e Inter Display hospedadas no próprio site, botões, formulários, tabelas, paleta de comandos). `style.css` mantém a estrutura das telas internas |
+| `icons.js`, `ui.js`, `tip.js`, `cmdk.js` | Ícones, avisos e microinterações, dicas ao passar o mouse e a paleta de busca (Ctrl+K ou `/`) |
 | `em-breve.html` | Página provisória das ferramentas ainda não construídas |
 
-## Hub de modelos
-O catálogo fica em `modelos.js` (nome, área, tema, versão, status vigente/em revisão/obsoleto, responsável, histórico). A área Consultoria tem 86 modelos de exemplo; as demais áreas são menores. Só a *Contestação de parecer* tem arquivo e fluxo reais; os demais são fictícios. Para um catálogo real, substitua o conteúdo de `modelos.js` e coloque os .docx em `model/` (em repositório privado ou intranet).
+## Biblioteca de modelos (`modelos.js`)
+Dez pastas (Ativo intangível, Ex-tarifário, FINAME, Financiamentos, Importação para inovação, Insumos para inovação, Lei de Informática (ZFM), Lei de TICs, Lei do Bem, MOVER) e doze tipos de documento. Cada modelo tem versão, status (vigente, em revisão, obsoleto), responsável, histórico e a lista do que o consultor preenche. O arquivo é gerado por `tools/gen_modelos.py`; só Contestação, Relatório anual MOVER, Cronograma técnico e Prestação de contas têm fluxo real, os demais itens são ilustrativos. Para um catálogo real, ajuste a lista em `tools/gen_modelos.py` e rode `python tools/gen_modelos.py`; coloque os .docx em `model/` (em repositório privado ou intranet).
 
 ## MOVER, relatório anual (`mover.html`)
 O consultor preenche os campos **dentro da plataforma** (Identificação, Créditos Mover, P&D, Ativos fixos, Desempenho), com validação ao vivo, totais calculados e orientações oficiais de cada campo, que aparecem ao passar o mouse sobre o próprio campo ou sobre o ícone “i” (56 de 56 campos e as unidades operacionais; lidas do template). Na revisão aparecem as 19 verificações da aba VALIDAÇÃO e, ao final, o arquivo **MOVER_[CNPJ]_[ANO].xlsx** é gerado a partir do template oficial v3.1 (`model/mover_relatorio_template_v3.xlsx`): estrutura, proteções, validações e aba oculta CONSOLIDADO preservadas; só as células amarelas recebem valores. Vários relatórios ficam como rascunhos no navegador (localStorage) e podem ser gerados em lote (zip + `Conferencia.xlsx`). Também abre um arquivo MOVER já preenchido para edição.
@@ -23,11 +23,11 @@ O consultor preenche os campos **dentro da plataforma** (Identificação, Crédi
 - Se o MDIC publicar nova versão do template, troque o arquivo, ajuste `FIELDS` em `py/docflow/mover.py` e rode `python tools/gen_mover_schema.py` para regerar `mover-schema.js`.
 - O openpyxl não preserva o painel de tarefas (webextension), configurações de impressora e customXml do arquivo original (não afetam dados).
 
-## Prestação de contas, Cronograma técnico (`cronograma.html`)
+## Cronograma técnico (`cronograma.html`)
 Formulário com dados cadastrais, período de referência (parcial/final, datas, meses) e atividades (limites de 60 e 150 caracteres, datas, progresso, justificativas). Gera a planilha no layout do modelo (`py/docflow/cronograma.py`), com logo opcional. O layout foi reproduzido a partir de uma foto do modelo; se o arquivo oficial for enviado, o gerador pode passar a preenchê-lo diretamente.
 
 ## Prestação de contas, Finep e BNDES (`prestacao.html`)
-Quatro modalidades (`?m=finep-sub`, `finep-reemb`, `bndes-nr`, `bndes-reemb`), com o mesmo fluxo de telas do MOVER: **Documentos de apoio, Identificação, Execução técnica, Orçamento, Despesas, Saldo e rendimentos, Checklist de entrega, Revisão e geração**. Rascunhos ficam no navegador.
+Uma ferramenta só. Ao criar uma prestação, um assistente pergunta financiador, modalidade e tipo; depois os três podem ser trocados na faixa acima do formulário (rubricas, limites e checklist são trocados junto, a menos que já tenham sido editados). Links diretos: `?novo=1` (abre o assistente) e `?m=finep-sub|finep-reemb|bndes-nr|bndes-reemb`. Mesmo fluxo de telas do MOVER: **Documentos de apoio, Identificação, Execução técnica, Orçamento, Despesas, Saldo e rendimentos, Checklist de entrega, Revisão e geração**. Rascunhos ficam no navegador.
 - **Documentos de apoio** (`py/docflow/documentos.py`, mesmo motor de PDF da contestação): situação cadastral, NF-e (chave de acesso), NFS-e, extrato bancário, comprovante de pagamento, contrato ou termo, planilha de despesas (xlsx ou csv), planilha de orçamento e Cronograma técnico. Cada arquivo é identificado, vira despesas, pagamentos, atividades, rubricas ou sugestões de campos, e a **conciliação** preenche a data de pagamento das despesas a partir do extrato e dos comprovantes.
 - **Conferência** (`py/docflow/prestacao.py`): período, CNPJ e CPF de fornecedores, despesas fora do período, duplicidades, documento e pagamento ausentes, rubrica acima do aprovado, limite de capital e de despesas operacionais, comprovação mínima do liberado, contrapartida, atividades da prestação final e saldo a devolver.
 - **Saídas**: planilha (`Resumo` com SUMIFS por rubrica e valores em cache, `Despesas`, `Execução técnica`, `Anexos`, `Conferência`) e relatório técnico em Word. O layout é próprio, para conferência; para envio, transpor ao modelo oficial do financiador.

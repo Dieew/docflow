@@ -21,7 +21,7 @@ if (worker) worker.onmessage = ev => { const m = ev.data;
   if (m.t === 'status') { if (m.m === 'Pronto.') { ready = true; $('#boot').classList.remove('wait'); $('#boot').innerHTML = ico('check') + 'Motor pronto'; conferir() } else if (!ready) { $('#boot span').textContent = m.m; window.UI && UI.prog(m.p) } }
   else if (m.t === 'fatal') semMotor('Falha ao iniciar o motor: ' + m.m + '. Verifique a internet e recarregue.');
   else if (m.t === 'done') { pend[m.id](m.out); delete pend[m.id] } };
-let tS; const persist = () => { clearTimeout(tS); tS = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) { } }, 350) };
+let tS; const persist = () => { d.upd = Date.now(); clearTimeout(tS); tS = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) { } }, 350) };
 const cnpjDig = v => String(v || '').replace(/\D/g, '');
 const cnpjFmt = x => x.length === 14 ? `${x.slice(0, 2)}.${x.slice(2, 5)}.${x.slice(5, 8)}/${x.slice(8, 12)}-${x.slice(12)}` : x;
 

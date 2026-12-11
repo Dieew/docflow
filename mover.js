@@ -30,7 +30,10 @@ try { const j = localStorage.getItem(KEY); if (j) db = JSON.parse(j) } catch (e)
 if (!db.itens || !db.itens.length) { const n = novo(); db = { atual: n.id, itens: [n] } }
 if (!db.itens.find(r => r.id === db.atual)) db.atual = db.itens[0].id;
 const cur = () => db.itens.find(r => r.id === db.atual);
-let tSave; const persist = () => { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(db)); $('#saved').textContent = 'Rascunho salvo' } catch (e) { $('#saved').textContent = 'Não foi possível salvar o rascunho' } }, 350) };
+const QS = new URLSearchParams(location.search);
+if (QS.get('id') && db.itens.find(r => r.id === QS.get('id'))) db.atual = QS.get('id');
+if (QS.get('novo') === '1') { const vazio = !Object.values(cur().valores).some(v => String(v || '').trim()); if (!vazio) { const n = novo(); db.itens.push(n); db.atual = n.id } history.replaceState(null, '', location.pathname + '?id=' + db.atual) }
+let tSave; const persist = () => { const c = cur(); if (c) c.upd = Date.now(); clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(db)); $('#saved').textContent = 'Rascunho salvo' } catch (e) { $('#saved').textContent = 'Não foi possível salvar o rascunho' } }, 350) };
 
 /* ---------- números e validação (espelha as regras do template) ---------- */
 const parseNum = v => {
@@ -157,6 +160,7 @@ function side() {
   $('#side').innerHTML = SECS.map(s => { const st = stat(s); return `<button data-s="${s.id}" class="${s.id === secAtual ? 'on ' : ''}${st.ok ? 'ok' : st.parte ? 'part' : ''}"><span class="dot">${st.ok ? ico('check') : ''}</span><span class="tt">${s.nome}<small>${st.txt}</small></span></button>` }).join('') +
     `<div class="prog">${n} de ${MVS.checks.length} verificações<span class="bar-v"><i style="width:${Math.round(n / MVS.checks.length * 100)}%"></i></span></div>`;
   $('#side').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.s));
+  window.UI && UI.slide($('#side'));
 }
 function sel() { $('#sel').innerHTML = db.itens.map(r => `<option value="${r.id}" ${r.id === db.atual ? 'selected' : ''}>${esc(r.valores.razao || 'Relatório sem nome')}${r.valores.ano ? ', ' + esc(r.valores.ano) : ''}</option>`).join('') }
 function render(manter) {
@@ -219,7 +223,7 @@ async function lote() {
   save(o.zip, 'MOVER_arquivos_gerados.zip', MIME.zip);
   m.textContent = o.arquivos.length + ' arquivo(s) no zip, com a planilha Conferencia.xlsx.' + (o.ignoradas.length ? ' Não gerados por erro: ' + o.ignoradas.join(', ') + '.' : ''); m.style.color = o.ignoradas.length ? '' : 'var(--ok)';
 }
-$('#sel').onchange = e => { db.atual = e.target.value; secAtual = 'id'; revisao = null; persist(); render() };
+$('#sel').onchange = e => { db.atual = e.target.value; secAtual = 'id'; revisao = null; history.replaceState(null, '', location.pathname + '?id=' + db.atual); persist(); render() };
 $('#b_new').onclick = () => { const n = novo(); db.itens.push(n); db.atual = n.id; secAtual = 'id'; revisao = null; persist(); render() };
 let delArmado = false;
 $('#b_del').onclick = e => { const b = e.currentTarget; if (!delArmado) { delArmado = true; b.lastChild.textContent = 'Confirmar exclusão'; setTimeout(() => { delArmado = false; b.lastChild.textContent = 'Excluir' }, 4000); return }

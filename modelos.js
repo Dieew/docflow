@@ -1,12 +1,3424 @@
+const PASTAS = [
+ {
+  "id": "ativo-intangivel",
+  "nome": "Ativo Intangível",
+  "descricao": "Avaliação, titularidade e licenciamento de ativos de propriedade intelectual."
+ },
+ {
+  "id": "ex-tarifario",
+  "nome": "Ex-Tarifário",
+  "descricao": "Pleitos de redução do imposto de importação de bens de capital e de informática."
+ },
+ {
+  "id": "finame",
+  "nome": "FINAME",
+  "descricao": "Financiamento de máquinas e equipamentos nacionais credenciados."
+ },
+ {
+  "id": "financiamentos",
+  "nome": "Financiamentos",
+  "descricao": "Propostas, acompanhamento e prestação de contas de Finep e BNDES."
+ },
+ {
+  "id": "importacao-inovacao",
+  "nome": "Importação para Inovação",
+  "descricao": "Importação de bens e insumos para pesquisa e desenvolvimento."
+ },
+ {
+  "id": "insumos-inovacao",
+  "nome": "Insumos para Inovação",
+  "descricao": "Levantamentos, dossiês e documentos de apoio aos projetos do cliente."
+ },
+ {
+  "id": "lei-de-informatica",
+  "nome": "Lei de Informática (ZFM)",
+  "descricao": "Relatórios e planos de P&D da Lei de Informática na Zona Franca de Manaus."
+ },
+ {
+  "id": "lei-de-tics",
+  "nome": "Lei de TICs",
+  "descricao": "Relatórios e planos de P&D da Lei de Informática fora da Zona Franca."
+ },
+ {
+  "id": "lei-do-bem",
+  "nome": "Lei do Bem",
+  "descricao": "Incentivos à inovação tecnológica: relatório anual, dispêndios e contestação."
+ },
+ {
+  "id": "mover",
+  "nome": "MOVER",
+  "descricao": "Programa Mobilidade Verde e Inovação: relatório anual e comprovações."
+ }
+];
+const TIPOS = ["Contestações", "Prestações de contas", "Relatórios", "Propostas e planos", "Declarações e termos", "Cartas e ofícios", "Planilhas e quadros", "Contratos e minutas", "Laudos e pareceres", "Checklists", "Dossiês", "Gestão de projetos"];
 const MODELOS = [
  {
-  "id": "m01",
-  "nome": "Contestação de parecer",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
+  "id": "m001",
+  "nome": "Laudo de avaliação de ativo intangível",
+  "pasta": "ativo-intangivel",
+  "tipo": "Laudos e pareceres",
+  "versao": "v1.1",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-07-10",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.1",
+    "data": "2026-07-10",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2026-04-04",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m002",
+  "nome": "Parecer de enquadramento contábil",
+  "pasta": "ativo-intangivel",
+  "tipo": "Laudos e pareceres",
+  "versao": "v3.2",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-05-21",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-05-21",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-01-11",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-04-27",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m003",
+  "nome": "Relatório de identificação de ativos",
+  "pasta": "ativo-intangivel",
+  "tipo": "Laudos e pareceres",
+  "versao": "v3.3",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-02-03",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-02-03",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-08-10",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-10-13",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m004",
+  "nome": "Contrato de licenciamento",
+  "pasta": "ativo-intangivel",
+  "tipo": "Contratos e minutas",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-09-21",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-09-21",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-07-23",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Partes",
+   "Valor",
+   "Vigência"
+  ]
+ },
+ {
+  "id": "m005",
+  "nome": "Termo de cessão de direitos",
+  "pasta": "ativo-intangivel",
+  "tipo": "Contratos e minutas",
+  "versao": "v3.2",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-04-11",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-04-11",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-01-05",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-05-04",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Partes",
+   "Valor",
+   "Vigência"
+  ]
+ },
+ {
+  "id": "m006",
+  "nome": "Contrato de transferência de tecnologia",
+  "pasta": "ativo-intangivel",
+  "tipo": "Contratos e minutas",
+  "versao": "v1.1",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-07-07",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v1.1",
+    "data": "2026-07-07",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2026-06-01",
+    "mudanca": "Novo layout de tabela"
+   }
+  ],
+  "campos": [
+   "Partes",
+   "Valor",
+   "Vigência"
+  ]
+ },
+ {
+  "id": "m007",
+  "nome": "Declaração de titularidade de PI",
+  "pasta": "ativo-intangivel",
+  "tipo": "Declarações e termos",
+  "versao": "v1.3",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-10-23",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-10-23",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-08-25",
+    "mudanca": "Cabeçalho padronizado"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m008",
+  "nome": "Termo de confidencialidade de projeto",
+  "pasta": "ativo-intangivel",
+  "tipo": "Declarações e termos",
+  "versao": "v1.2",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-08-06",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.2",
+    "data": "2026-08-06",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.1",
+    "data": "2026-03-19",
+    "mudanca": "Correção de cálculo de totais"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m009",
+  "nome": "Quadro de ativos intangíveis",
+  "pasta": "ativo-intangivel",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.3",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-11-18",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-11-18",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-03-06",
+    "mudanca": "Revisão jurídica incorporada"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m010",
+  "nome": "Planilha de amortização",
+  "pasta": "ativo-intangivel",
+  "tipo": "Planilhas e quadros",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-02-19",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-02-19",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-07-16",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m011",
+  "nome": "Registro de patentes e software",
+  "pasta": "ativo-intangivel",
+  "tipo": "Planilhas e quadros",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-04-11",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-04-11",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-08-06",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m012",
+  "nome": "Relatório de mensuração contábil",
+  "pasta": "ativo-intangivel",
+  "tipo": "Relatórios",
+  "versao": "v1.2",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-07-08",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v1.2",
+    "data": "2026-07-08",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v1.1",
+    "data": "2026-01-07",
+    "mudanca": "Campos reorganizados"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m013",
+  "nome": "Política de gestão de PI",
+  "pasta": "ativo-intangivel",
+  "tipo": "Relatórios",
+  "versao": "v1.2",
+  "status": "vigente",
+  "responsavel": "Equipe de PI",
+  "fluxo": false,
+  "atualizado": "2026-09-22",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.2",
+    "data": "2026-09-22",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.1",
+    "data": "2026-08-27",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m014",
+  "nome": "Pleito de ex-tarifário",
+  "pasta": "ex-tarifario",
+  "tipo": "Propostas e planos",
+  "versao": "v2.3",
+  "status": "revisao",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-10-24",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-10-24",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-05-25",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-04-11",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m015",
+  "nome": "Plano de importação do bem",
+  "pasta": "ex-tarifario",
+  "tipo": "Propostas e planos",
+  "versao": "v1.3",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-06-11",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-06-11",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-04-12",
+    "mudanca": "Revisão jurídica incorporada"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m016",
+  "nome": "Laudo técnico do bem",
+  "pasta": "ex-tarifario",
+  "tipo": "Laudos e pareceres",
+  "versao": "v2.0",
+  "status": "revisao",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-10-19",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-10-19",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-12-16",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m017",
+  "nome": "Parecer de inexistência de similar nacional",
+  "pasta": "ex-tarifario",
+  "tipo": "Laudos e pareceres",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-07-23",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-07-23",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-12-23",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m018",
+  "nome": "Comparativo técnico com similar nacional",
+  "pasta": "ex-tarifario",
+  "tipo": "Laudos e pareceres",
   "versao": "v2.3",
   "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-06-03",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-06-03",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-03-24",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-08-15",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m019",
+  "nome": "Declaração de investimento",
+  "pasta": "ex-tarifario",
+  "tipo": "Declarações e termos",
+  "versao": "v2.2",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-05-11",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v2.2",
+    "data": "2026-05-11",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v2.1",
+    "data": "2026-04-17",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-04-18",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m020",
+  "nome": "Termo de responsabilidade técnica",
+  "pasta": "ex-tarifario",
+  "tipo": "Declarações e termos",
+  "versao": "v3.2",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-11-12",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-11-12",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-03-05",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-05-18",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m021",
+  "nome": "Quadro de especificações técnicas",
+  "pasta": "ex-tarifario",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-02-08",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-02-08",
+    "mudanca": "Cabeçalho padronizado"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m022",
+  "nome": "Planilha de valor e NCM",
+  "pasta": "ex-tarifario",
+  "tipo": "Planilhas e quadros",
+  "versao": "v3.3",
+  "status": "obsoleto",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-11-14",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-11-14",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-02-05",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-06-09",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ],
+  "substituto": "m021"
+ },
+ {
+  "id": "m023",
+  "nome": "Checklist do pleito",
+  "pasta": "ex-tarifario",
+  "tipo": "Checklists",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-08-19",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-08-19",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-10-22",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-09-27",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m024",
+  "nome": "Ofício de resposta a exigência",
+  "pasta": "ex-tarifario",
+  "tipo": "Cartas e ofícios",
+  "versao": "v3.3",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-06-27",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-06-27",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-10-27",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-03-12",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m025",
+  "nome": "Pedido de financiamento FINAME",
+  "pasta": "finame",
+  "tipo": "Propostas e planos",
+  "versao": "v1.2",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-10-19",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v1.2",
+    "data": "2026-10-19",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v1.1",
+    "data": "2026-04-05",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m026",
+  "nome": "Plano de aquisição de máquinas",
+  "pasta": "finame",
+  "tipo": "Propostas e planos",
+  "versao": "v2.3",
+  "status": "revisao",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-06-25",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-06-25",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-01-26",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-05-10",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m027",
+  "nome": "Declaração de conteúdo local",
+  "pasta": "finame",
+  "tipo": "Declarações e termos",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-08-25",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-08-25",
+    "mudanca": "Revisão jurídica incorporada"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m028",
+  "nome": "Declaração de credenciamento do fornecedor",
+  "pasta": "finame",
+  "tipo": "Declarações e termos",
+  "versao": "v3.3",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-07-03",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-07-03",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-03-22",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-12-05",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m029",
+  "nome": "Cálculo do índice de nacionalização",
+  "pasta": "finame",
+  "tipo": "Planilhas e quadros",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-07-12",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-07-12",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-10-04",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m030",
+  "nome": "Quadro de itens financiados",
+  "pasta": "finame",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-07-11",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v1.1",
+    "data": "2026-07-11",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2026-09-07",
+    "mudanca": "Campos reorganizados"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m031",
+  "nome": "Planilha de cotações",
+  "pasta": "finame",
+  "tipo": "Planilhas e quadros",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-02-13",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-02-13",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-09-23",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m032",
+  "nome": "Checklist de contratação FINAME",
+  "pasta": "finame",
+  "tipo": "Checklists",
+  "versao": "v2.3",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-05-16",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-05-16",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-07-02",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-08-09",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m033",
+  "nome": "Carta de solicitação de credenciamento",
+  "pasta": "finame",
+  "tipo": "Cartas e ofícios",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-03-22",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-03-22",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-07-15",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m034",
+  "nome": "Relatório de enquadramento do bem",
+  "pasta": "finame",
+  "tipo": "Relatórios",
+  "versao": "v3.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-06-20",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v3.1",
+    "data": "2026-06-20",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v3.0",
+    "data": "2026-05-20",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-03-24",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m035",
+  "nome": "Prestação de contas",
+  "pasta": "financiamentos",
+  "tipo": "Prestações de contas",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": true,
+  "pagina": "prestacao.html",
+  "atualizado": "2026-12-10",
+  "mudanca": "Finep e BNDES, subvenção e reembolsável, a partir dos documentos de apoio",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-12-10",
+    "mudanca": "Finep e BNDES, subvenção e reembolsável, a partir dos documentos de apoio"
+   }
+  ],
+  "campos": [
+   "Contrato",
+   "Período",
+   "Despesas por rubrica"
+  ]
+ },
+ {
+  "id": "m036",
+  "nome": "Cronograma técnico",
+  "pasta": "financiamentos",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": true,
+  "pagina": "cronograma.html",
+  "atualizado": "2026-12-10",
+  "mudanca": "Preenchimento por formulário, planilha no layout do modelo",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-12-10",
+    "mudanca": "Preenchimento por formulário, planilha no layout do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m037",
+  "nome": "Cronograma de desembolso",
+  "pasta": "financiamentos",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.2",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-03-03",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v1.2",
+    "data": "2026-03-03",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.1",
+    "data": "2026-03-27",
+    "mudanca": "Novo layout de tabela"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m038",
+  "nome": "Demonstrativo de fontes e usos",
+  "pasta": "financiamentos",
+  "tipo": "Planilhas e quadros",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-04-12",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-04-12",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-06-09",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-04-24",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m039",
+  "nome": "Planilha de capacidade de pagamento",
+  "pasta": "financiamentos",
+  "tipo": "Planilhas e quadros",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-10-02",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-10-02",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-02-02",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-11-22",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m040",
+  "nome": "Orçamento detalhado",
+  "pasta": "financiamentos",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.1",
+  "status": "obsoleto",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-09-01",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.1",
+    "data": "2026-09-01",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2026-10-20",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ],
+  "substituto": "m036"
+ },
+ {
+  "id": "m041",
+  "nome": "Proposta de crédito para inovação",
+  "pasta": "financiamentos",
+  "tipo": "Propostas e planos",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-11-10",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-11-10",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-10-09",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-12-25",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m042",
+  "nome": "Plano de investimento financiado",
+  "pasta": "financiamentos",
+  "tipo": "Propostas e planos",
+  "versao": "v2.2",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-03-08",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v2.2",
+    "data": "2026-03-08",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v2.1",
+    "data": "2026-08-05",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-03-13",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m043",
+  "nome": "Plano de trabalho",
+  "pasta": "financiamentos",
+  "tipo": "Propostas e planos",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-07-07",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-07-07",
+    "mudanca": "Revisão jurídica incorporada"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m044",
+  "nome": "Carta-consulta",
+  "pasta": "financiamentos",
+  "tipo": "Propostas e planos",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-11-14",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-11-14",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-06-10",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m045",
+  "nome": "Proposta de subvenção",
+  "pasta": "financiamentos",
+  "tipo": "Propostas e planos",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-03-16",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-03-16",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-08-26",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-10-18",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m046",
+  "nome": "Relatório técnico-financeiro parcial",
+  "pasta": "financiamentos",
+  "tipo": "Relatórios",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-05-18",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-05-18",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-10-26",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m047",
+  "nome": "Relatório técnico-financeiro final",
+  "pasta": "financiamentos",
+  "tipo": "Relatórios",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-02-08",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-02-08",
+    "mudanca": "Novo layout de tabela"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m048",
+  "nome": "Relatório de acompanhamento técnico",
+  "pasta": "financiamentos",
+  "tipo": "Relatórios",
+  "versao": "v3.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-11-11",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.1",
+    "data": "2026-11-11",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v3.0",
+    "data": "2026-01-04",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-11-12",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m049",
+  "nome": "Memorial econômico-financeiro",
+  "pasta": "financiamentos",
+  "tipo": "Relatórios",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-09-08",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-09-08",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-03-26",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m050",
+  "nome": "Declaração de garantias",
+  "pasta": "financiamentos",
+  "tipo": "Declarações e termos",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-11-08",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-11-08",
+    "mudanca": "Correção de cálculo de totais"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m051",
+  "nome": "Declaração de não duplicidade de recursos",
+  "pasta": "financiamentos",
+  "tipo": "Declarações e termos",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-07-05",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-07-05",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-03-03",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-07-08",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m052",
+  "nome": "Termo de contrapartida",
+  "pasta": "financiamentos",
+  "tipo": "Declarações e termos",
+  "versao": "v2.3",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-02-19",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-02-19",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-09-21",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-04-24",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m053",
+  "nome": "Termo de aditamento de crédito",
+  "pasta": "financiamentos",
+  "tipo": "Declarações e termos",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-11-11",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-11-11",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-08-27",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m054",
+  "nome": "Carta de solicitação de crédito",
+  "pasta": "financiamentos",
+  "tipo": "Cartas e ofícios",
+  "versao": "v3.3",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-11-21",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-11-21",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-08-14",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-08-20",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m055",
+  "nome": "Checklist de contratação",
+  "pasta": "financiamentos",
+  "tipo": "Checklists",
+  "versao": "v3.1",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-09-22",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v3.1",
+    "data": "2026-09-22",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v3.0",
+    "data": "2026-10-24",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-12-06",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m056",
+  "nome": "Checklist de prestação de contas",
+  "pasta": "financiamentos",
+  "tipo": "Checklists",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Financiamento",
+  "fluxo": false,
+  "atualizado": "2026-07-04",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-07-04",
+    "mudanca": "Atualização de referências normativas"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m057",
+  "nome": "Plano de importação para pesquisa",
+  "pasta": "importacao-inovacao",
+  "tipo": "Propostas e planos",
+  "versao": "v2.2",
+  "status": "revisao",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-09-17",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v2.2",
+    "data": "2026-09-17",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v2.1",
+    "data": "2026-02-17",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-11-23",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m058",
+  "nome": "Declaração de uso exclusivo em P&D",
+  "pasta": "importacao-inovacao",
+  "tipo": "Declarações e termos",
+  "versao": "v3.3",
+  "status": "revisao",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-03-03",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-03-03",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-02-13",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-06-10",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m059",
+  "nome": "Termo de responsabilidade do importador",
+  "pasta": "importacao-inovacao",
+  "tipo": "Declarações e termos",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-05-17",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-05-17",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-11-08",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m060",
+  "nome": "Laudo técnico de bem importado",
+  "pasta": "importacao-inovacao",
+  "tipo": "Laudos e pareceres",
+  "versao": "v3.2",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-05-22",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-05-22",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-07-15",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-05-08",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m061",
+  "nome": "Parecer de classificação fiscal",
+  "pasta": "importacao-inovacao",
+  "tipo": "Laudos e pareceres",
+  "versao": "v3.0",
+  "status": "revisao",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-10-18",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-10-18",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-11-21",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m062",
+  "nome": "Quadro de itens importados",
+  "pasta": "importacao-inovacao",
+  "tipo": "Planilhas e quadros",
+  "versao": "v2.2",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-10-18",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v2.2",
+    "data": "2026-10-18",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.1",
+    "data": "2026-06-20",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-11-01",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m063",
+  "nome": "Controle de licenças",
+  "pasta": "importacao-inovacao",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-06-27",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-06-27",
+    "mudanca": "Cabeçalho padronizado"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m064",
+  "nome": "Ofício à instituição de pesquisa",
+  "pasta": "importacao-inovacao",
+  "tipo": "Cartas e ofícios",
+  "versao": "v2.3",
+  "status": "revisao",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-10-18",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-10-18",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-10-05",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-09-13",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m065",
+  "nome": "Carta de anuência da ICT",
+  "pasta": "importacao-inovacao",
+  "tipo": "Cartas e ofícios",
+  "versao": "v1.3",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-09-20",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-09-20",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-08-08",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m066",
+  "nome": "Checklist de importação",
+  "pasta": "importacao-inovacao",
+  "tipo": "Checklists",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-10-16",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-10-16",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m067",
+  "nome": "Relatório de utilização dos bens importados",
+  "pasta": "importacao-inovacao",
+  "tipo": "Relatórios",
+  "versao": "v2.0",
+  "status": "revisao",
+  "responsavel": "Equipe de Comércio Exterior",
+  "fluxo": false,
+  "atualizado": "2026-11-25",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-11-25",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-10-23",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m068",
+  "nome": "Levantamento de projetos de inovação",
+  "pasta": "insumos-inovacao",
+  "tipo": "Planilhas e quadros",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-08-03",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-08-03",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-09-18",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m069",
+  "nome": "Planilha de dispêndios por projeto",
+  "pasta": "insumos-inovacao",
+  "tipo": "Planilhas e quadros",
+  "versao": "v3.2",
+  "status": "revisao",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-02-12",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-02-12",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-08-13",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-04-11",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m070",
+  "nome": "Matriz de elegibilidade",
+  "pasta": "insumos-inovacao",
+  "tipo": "Planilhas e quadros",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-06-23",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-06-23",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-05-25",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-04-24",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m071",
+  "nome": "Quadro de recursos humanos",
+  "pasta": "insumos-inovacao",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.3",
+  "status": "obsoleto",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-11-16",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-11-16",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-09-06",
+    "mudanca": "Correção de cálculo de totais"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ],
+  "substituto": "m068"
+ },
+ {
+  "id": "m072",
+  "nome": "Checklist de documentos do cliente",
+  "pasta": "insumos-inovacao",
+  "tipo": "Checklists",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-08-16",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-08-16",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-08-17",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-11-09",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m073",
+  "nome": "Checklist de elegibilidade",
+  "pasta": "insumos-inovacao",
+  "tipo": "Checklists",
+  "versao": "v2.3",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-07-12",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-07-12",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-04-20",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-07-19",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m074",
+  "nome": "Dossiê do cliente",
+  "pasta": "insumos-inovacao",
+  "tipo": "Dossiês",
+  "versao": "v1.1",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-08-17",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v1.1",
+    "data": "2026-08-17",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2026-10-22",
+    "mudanca": "Revisão jurídica incorporada"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Período",
+   "Documentos incluídos"
+  ]
+ },
+ {
+  "id": "m075",
+  "nome": "Capa e índice de dossiê",
+  "pasta": "insumos-inovacao",
+  "tipo": "Dossiês",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-08-10",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-08-10",
+    "mudanca": "Atualização de referências normativas"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Período",
+   "Documentos incluídos"
+  ]
+ },
+ {
+  "id": "m076",
+  "nome": "Resumo de incentivos utilizados",
+  "pasta": "insumos-inovacao",
+  "tipo": "Dossiês",
+  "versao": "v1.2",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-08-16",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.2",
+    "data": "2026-08-16",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.1",
+    "data": "2026-04-25",
+    "mudanca": "Campos reorganizados"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Período",
+   "Documentos incluídos"
+  ]
+ },
+ {
+  "id": "m077",
+  "nome": "Ficha cadastral do cliente",
+  "pasta": "insumos-inovacao",
+  "tipo": "Dossiês",
+  "versao": "v1.1",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-03-22",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v1.1",
+    "data": "2026-03-22",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2026-10-12",
+    "mudanca": "Novo layout de tabela"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Período",
+   "Documentos incluídos"
+  ]
+ },
+ {
+  "id": "m078",
+  "nome": "Ofício de solicitação de documentos",
+  "pasta": "insumos-inovacao",
+  "tipo": "Cartas e ofícios",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-07-27",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-07-27",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-10-11",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m079",
+  "nome": "Carta de cobrança de pendências",
+  "pasta": "insumos-inovacao",
+  "tipo": "Cartas e ofícios",
+  "versao": "v3.3",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-06-26",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-06-26",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-06-16",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-03-02",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m080",
+  "nome": "Carta de procuração",
+  "pasta": "insumos-inovacao",
+  "tipo": "Cartas e ofícios",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-02-22",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-02-22",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-09-22",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m081",
+  "nome": "Ata de reunião",
+  "pasta": "insumos-inovacao",
+  "tipo": "Gestão de projetos",
+  "versao": "v1.0",
+  "status": "revisao",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-05-24",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-05-24",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Projeto",
+   "Datas",
+   "Responsáveis"
+  ]
+ },
+ {
+  "id": "m082",
+  "nome": "Briefing de cliente",
+  "pasta": "insumos-inovacao",
+  "tipo": "Gestão de projetos",
+  "versao": "v3.2",
+  "status": "revisao",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-04-01",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-04-01",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-10-04",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-06-10",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Projeto",
+   "Datas",
+   "Responsáveis"
+  ]
+ },
+ {
+  "id": "m083",
+  "nome": "Termo de abertura de projeto",
+  "pasta": "insumos-inovacao",
+  "tipo": "Gestão de projetos",
+  "versao": "v1.3",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-02-25",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-02-25",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-07-19",
+    "mudanca": "Novo layout de tabela"
+   }
+  ],
+  "campos": [
+   "Projeto",
+   "Datas",
+   "Responsáveis"
+  ]
+ },
+ {
+  "id": "m084",
+  "nome": "Matriz de riscos",
+  "pasta": "insumos-inovacao",
+  "tipo": "Gestão de projetos",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-02-17",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-02-17",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-04-06",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Projeto",
+   "Datas",
+   "Responsáveis"
+  ]
+ },
+ {
+  "id": "m085",
+  "nome": "Relatório mensal de acompanhamento",
+  "pasta": "insumos-inovacao",
+  "tipo": "Gestão de projetos",
+  "versao": "v3.0",
+  "status": "vigente",
+  "responsavel": "Operações de Consultoria",
+  "fluxo": false,
+  "atualizado": "2026-04-15",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-04-15",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-12-09",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Projeto",
+   "Datas",
+   "Responsáveis"
+  ]
+ },
+ {
+  "id": "m086",
+  "nome": "Relatório demonstrativo anual",
+  "pasta": "lei-de-informatica",
+  "tipo": "Relatórios",
+  "versao": "v1.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-05-20",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-05-20",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-04-12",
+    "mudanca": "Atualização de referências normativas"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m087",
+  "nome": "Relatório de investimentos em P&D",
+  "pasta": "lei-de-informatica",
+  "tipo": "Relatórios",
+  "versao": "v1.1",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-06-19",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v1.1",
+    "data": "2026-06-19",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2026-02-08",
+    "mudanca": "Campos reorganizados"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m088",
+  "nome": "Relatório de produtos incentivados",
+  "pasta": "lei-de-informatica",
+  "tipo": "Relatórios",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-09-09",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-09-09",
+    "mudanca": "Atualização de referências normativas"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m089",
+  "nome": "Plano de aplicação em P&D",
+  "pasta": "lei-de-informatica",
+  "tipo": "Propostas e planos",
+  "versao": "v3.1",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-08-24",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v3.1",
+    "data": "2026-08-24",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v3.0",
+    "data": "2026-08-11",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-10-08",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m090",
+  "nome": "Projeto de P&D",
+  "pasta": "lei-de-informatica",
+  "tipo": "Propostas e planos",
+  "versao": "v3.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-09-08",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-09-08",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-10-12",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-07-25",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m091",
+  "nome": "Quadro de investimentos obrigatórios",
+  "pasta": "lei-de-informatica",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-03-17",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-03-17",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m092",
+  "nome": "Planilha de faturamento incentivado",
+  "pasta": "lei-de-informatica",
+  "tipo": "Planilhas e quadros",
+  "versao": "v3.2",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-04-22",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-04-22",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-02-10",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-07-25",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m093",
+  "nome": "Demonstrativo do processo produtivo básico",
+  "pasta": "lei-de-informatica",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-07-02",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-07-02",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-10-06",
+    "mudanca": "Correção de cálculo de totais"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m094",
+  "nome": "Declaração de produtos incentivados",
+  "pasta": "lei-de-informatica",
+  "tipo": "Declarações e termos",
+  "versao": "v3.2",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-05-25",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-05-25",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-02-13",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-05-27",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m095",
+  "nome": "Termo de convênio com instituição de pesquisa",
+  "pasta": "lei-de-informatica",
+  "tipo": "Declarações e termos",
+  "versao": "v3.0",
+  "status": "revisao",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-11-06",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-11-06",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-04-14",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m096",
+  "nome": "Checklist de entrega anual",
+  "pasta": "lei-de-informatica",
+  "tipo": "Checklists",
+  "versao": "v3.1",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-04-17",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.1",
+    "data": "2026-04-17",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v3.0",
+    "data": "2026-06-03",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-04-25",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m097",
+  "nome": "Parecer de auditoria independente",
+  "pasta": "lei-de-informatica",
+  "tipo": "Laudos e pareceres",
+  "versao": "v2.2",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-07-10",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v2.2",
+    "data": "2026-07-10",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.1",
+    "data": "2026-02-24",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-09-13",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m098",
+  "nome": "Ofício de resposta a exigência da SUFRAMA",
+  "pasta": "lei-de-informatica",
+  "tipo": "Cartas e ofícios",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-08-21",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-08-21",
+    "mudanca": "Campos reorganizados"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m099",
+  "nome": "Relatório demonstrativo anual",
+  "pasta": "lei-de-tics",
+  "tipo": "Relatórios",
+  "versao": "v2.2",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-03-16",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.2",
+    "data": "2026-03-16",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.1",
+    "data": "2026-09-14",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-06-22",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m100",
+  "nome": "Relatório de dispêndios em P&D",
+  "pasta": "lei-de-tics",
+  "tipo": "Relatórios",
+  "versao": "v3.1",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-08-26",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.1",
+    "data": "2026-08-26",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v3.0",
+    "data": "2026-01-23",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-11-02",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m101",
+  "nome": "Relatório de produtos habilitados",
+  "pasta": "lei-de-tics",
+  "tipo": "Relatórios",
+  "versao": "v3.1",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-10-10",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v3.1",
+    "data": "2026-10-10",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v3.0",
+    "data": "2026-10-21",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-11-08",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m102",
+  "nome": "Plano de aplicação em P&D",
+  "pasta": "lei-de-tics",
+  "tipo": "Propostas e planos",
+  "versao": "v3.2",
+  "status": "obsoleto",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-08-21",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-08-21",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-06-09",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-11-23",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ],
+  "substituto": "m103"
+ },
+ {
+  "id": "m103",
+  "nome": "Projeto de P&D",
+  "pasta": "lei-de-tics",
+  "tipo": "Propostas e planos",
+  "versao": "v3.2",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-09-20",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-09-20",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-04-18",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-12-17",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m104",
+  "nome": "Quadro de dispêndios",
+  "pasta": "lei-de-tics",
+  "tipo": "Planilhas e quadros",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-05-06",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-05-06",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-11-03",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m105",
+  "nome": "Planilha de faturamento incentivado",
+  "pasta": "lei-de-tics",
+  "tipo": "Planilhas e quadros",
+  "versao": "v2.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-08-23",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-08-23",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-09-12",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-08-23",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m106",
+  "nome": "Declaração de produtos habilitados",
+  "pasta": "lei-de-tics",
+  "tipo": "Declarações e termos",
+  "versao": "v2.0",
+  "status": "revisao",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-05-07",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-05-07",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-03-09",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m107",
+  "nome": "Termo de convênio com instituição de pesquisa",
+  "pasta": "lei-de-tics",
+  "tipo": "Declarações e termos",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-06-11",
+  "mudanca": "Campos reorganizados",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-06-11",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-01-15",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-04-26",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m108",
+  "nome": "Checklist de entrega anual",
+  "pasta": "lei-de-tics",
+  "tipo": "Checklists",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-06-24",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-06-24",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-05-20",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m109",
+  "nome": "Parecer de auditoria independente",
+  "pasta": "lei-de-tics",
+  "tipo": "Laudos e pareceres",
+  "versao": "v2.2",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-06-07",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v2.2",
+    "data": "2026-06-07",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v2.1",
+    "data": "2026-04-22",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-07-03",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m110",
+  "nome": "Ofício de resposta a exigência do MCTI",
+  "pasta": "lei-de-tics",
+  "tipo": "Cartas e ofícios",
+  "versao": "v1.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei de Informática",
+  "fluxo": false,
+  "atualizado": "2026-10-06",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-10-06",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-06-16",
+    "mudanca": "Atualização de referências normativas"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m111",
+  "nome": "Contestação",
+  "pasta": "lei-do-bem",
+  "tipo": "Contestações",
+  "versao": "v2.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": true,
+  "pagina": "contestacao.html",
   "atualizado": "2026-12-02",
   "mudanca": "Tabela de dispêndios no layout oficial; logo na capa",
   "historico": [
@@ -26,19 +3438,568 @@ const MODELOS = [
     "mudanca": "Modelo reorganizado por projeto"
    }
   ],
-  "fluxo": true,
-  "pagina": "contestacao.html",
-  "arquivo": "model/modelo_contestacao.docx"
+  "arquivo": "model/modelo_contestacao.docx",
+  "campos": [
+   "Projetos contestados",
+   "Valores glosados",
+   "Prazo do parecer"
+  ]
  },
  {
-  "id": "m136",
+  "id": "m112",
+  "nome": "Relatório anual de P&D",
+  "pasta": "lei-do-bem",
+  "tipo": "Relatórios",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-04-10",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-04-10",
+    "mudanca": "Cabeçalho padronizado"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m113",
+  "nome": "Relatório de glosas",
+  "pasta": "lei-do-bem",
+  "tipo": "Relatórios",
+  "versao": "v3.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-02-13",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-02-13",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-05-21",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-11-22",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m114",
+  "nome": "Resumo executivo Lei do Bem",
+  "pasta": "lei-do-bem",
+  "tipo": "Relatórios",
+  "versao": "v2.0",
+  "status": "obsoleto",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-11-15",
+  "mudanca": "Atualização de referências normativas",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-11-15",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-10-08",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ],
+  "substituto": "m112"
+ },
+ {
+  "id": "m115",
+  "nome": "Justificativa técnica por projeto",
+  "pasta": "lei-do-bem",
+  "tipo": "Relatórios",
+  "versao": "v2.2",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-11-02",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v2.2",
+    "data": "2026-11-02",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.1",
+    "data": "2026-03-14",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-08-27",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
+ },
+ {
+  "id": "m116",
+  "nome": "Declaração de enquadramento",
+  "pasta": "lei-do-bem",
+  "tipo": "Declarações e termos",
+  "versao": "v3.0",
+  "status": "obsoleto",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-03-10",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v3.0",
+    "data": "2026-03-10",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-09-21",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ],
+  "substituto": "m119"
+ },
+ {
+  "id": "m117",
+  "nome": "Declaração de dedicação de RH",
+  "pasta": "lei-do-bem",
+  "tipo": "Declarações e termos",
+  "versao": "v1.1",
+  "status": "revisao",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-08-02",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v1.1",
+    "data": "2026-08-02",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2026-07-24",
+    "mudanca": "Cabeçalho padronizado"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m118",
+  "nome": "Termo de confidencialidade de projeto",
+  "pasta": "lei-do-bem",
+  "tipo": "Declarações e termos",
+  "versao": "v3.1",
+  "status": "revisao",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-09-13",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.1",
+    "data": "2026-09-13",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v3.0",
+    "data": "2026-01-05",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-09-26",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m119",
+  "nome": "Anexo de terceiros contratados",
+  "pasta": "lei-do-bem",
+  "tipo": "Declarações e termos",
+  "versao": "v2.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-05-24",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-05-24",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-01-21",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-05-17",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m120",
+  "nome": "Quadro de dispêndios",
+  "pasta": "lei-do-bem",
+  "tipo": "Planilhas e quadros",
+  "versao": "v3.2",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-08-24",
+  "mudanca": "Revisão jurídica incorporada",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-08-24",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-04-25",
+    "mudanca": "Revisão jurídica incorporada"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-08-16",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m121",
+  "nome": "Ficha de profissional de RH",
+  "pasta": "lei-do-bem",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.0",
+  "status": "revisao",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-09-16",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-09-16",
+    "mudanca": "Novo layout de tabela"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m122",
+  "nome": "Plano de contestação por projeto",
+  "pasta": "lei-do-bem",
+  "tipo": "Planilhas e quadros",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-03-19",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-03-19",
+    "mudanca": "Cabeçalho padronizado"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
+ },
+ {
+  "id": "m123",
+  "nome": "Parecer interno de elegibilidade",
+  "pasta": "lei-do-bem",
+  "tipo": "Laudos e pareceres",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-10-26",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-10-26",
+    "mudanca": "Novo layout de tabela"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m124",
+  "nome": "Memorial descritivo de projeto",
+  "pasta": "lei-do-bem",
+  "tipo": "Laudos e pareceres",
+  "versao": "v2.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-06-22",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v2.3",
+    "data": "2026-06-22",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.2",
+    "data": "2026-06-11",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-04-12",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Objeto avaliado",
+   "Valor apurado",
+   "Data do documento"
+  ]
+ },
+ {
+  "id": "m125",
+  "nome": "Carta de encaminhamento ao MCTI",
+  "pasta": "lei-do-bem",
+  "tipo": "Cartas e ofícios",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-10-10",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-10-10",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-06-02",
+    "mudanca": "Atualização de referências normativas"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-03-22",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m126",
+  "nome": "Ofício de resposta a exigência",
+  "pasta": "lei-do-bem",
+  "tipo": "Cartas e ofícios",
+  "versao": "v1.3",
+  "status": "revisao",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-08-26",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-08-26",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-03-02",
+    "mudanca": "Atualização de referências normativas"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m127",
+  "nome": "Checklist de documentos Lei do Bem",
+  "pasta": "lei-do-bem",
+  "tipo": "Checklists",
+  "versao": "v3.3",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-07-08",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v3.3",
+    "data": "2026-07-08",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v3.2",
+    "data": "2026-06-18",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-05-12",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
+ },
+ {
+  "id": "m128",
+  "nome": "Dossiê de contestação",
+  "pasta": "lei-do-bem",
+  "tipo": "Dossiês",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-09-14",
+  "mudanca": "Correção de cálculo de totais",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-09-14",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-01-12",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-09-23",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Período",
+   "Documentos incluídos"
+  ]
+ },
+ {
+  "id": "m129",
+  "nome": "Dossiê de projeto de P&D",
+  "pasta": "lei-do-bem",
+  "tipo": "Dossiês",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe Lei do Bem",
+  "fluxo": false,
+  "atualizado": "2026-11-25",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-11-25",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Período",
+   "Documentos incluídos"
+  ]
+ },
+ {
+  "id": "m130",
   "nome": "Relatório anual MOVER",
-  "area": "Mover",
+  "pasta": "mover",
+  "tipo": "Relatórios",
   "versao": "v3.1",
   "status": "vigente",
-  "responsavel": "Equipe Mover",
+  "responsavel": "Equipe MOVER",
+  "fluxo": true,
+  "pagina": "mover.html",
   "atualizado": "2026-12-10",
-  "mudanca": "Preenchimento por formulário e geração do arquivo oficial MOVER_[CNPJ]_[ANO].xlsx",
+  "mudanca": "Preenchimento por formulário, template oficial v3.1",
   "historico": [
    {
     "versao": "v3.1",
@@ -46,3974 +4007,252 @@ const MODELOS = [
     "mudanca": "Preenchimento por formulário, template oficial v3.1"
    }
   ],
-  "fluxo": true,
-  "pagina": "mover.html",
   "arquivo": "model/mover_relatorio_template_v3.xlsx",
-  "tema": ""
- },
- {
-  "id": "m137",
-  "nome": "Prestação de contas, Cronograma técnico",
-  "area": "Financiamento",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Equipe de Financiamento",
-  "atualizado": "2026-12-10",
-  "mudanca": "Preenchimento por formulário, planilha gerada no layout do modelo",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-12-10",
-    "mudanca": "Preenchimento por formulário, planilha gerada no layout do modelo"
-   }
-  ],
-  "fluxo": true,
-  "tema": "",
-  "pagina": "cronograma.html"
- },
- {
-  "id": "m138",
-  "nome": "Prestação de contas, Finep subvenção",
-  "area": "Financiamento",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Equipe de Financiamento",
-  "atualizado": "2026-12-10",
-  "mudanca": "Leitura de documentos de apoio, demonstrativo por rubrica, planilha e relatório técnico",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-12-10",
-    "mudanca": "Leitura de documentos de apoio, demonstrativo por rubrica, planilha e relatório técnico"
-   }
-  ],
-  "fluxo": true,
-  "tema": "",
-  "pagina": "prestacao.html?m=finep-sub"
- },
- {
-  "id": "m139",
-  "nome": "Prestação de contas, Finep reembolsável",
-  "area": "Financiamento",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Equipe de Financiamento",
-  "atualizado": "2026-12-10",
-  "mudanca": "Leitura de documentos de apoio, demonstrativo por rubrica, planilha e relatório técnico",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-12-10",
-    "mudanca": "Leitura de documentos de apoio, demonstrativo por rubrica, planilha e relatório técnico"
-   }
-  ],
-  "fluxo": true,
-  "tema": "",
-  "pagina": "prestacao.html?m=finep-reemb"
- },
- {
-  "id": "m140",
-  "nome": "Prestação de contas, BNDES não reembolsável",
-  "area": "Financiamento",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Equipe de Financiamento",
-  "atualizado": "2026-12-10",
-  "mudanca": "Leitura de documentos de apoio, demonstrativo por rubrica, planilha e relatório técnico",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-12-10",
-    "mudanca": "Leitura de documentos de apoio, demonstrativo por rubrica, planilha e relatório técnico"
-   }
-  ],
-  "fluxo": true,
-  "tema": "",
-  "pagina": "prestacao.html?m=bndes-nr"
- },
- {
-  "id": "m141",
-  "nome": "Prestação de contas, BNDES reembolsável",
-  "area": "Financiamento",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Equipe de Financiamento",
-  "atualizado": "2026-12-10",
-  "mudanca": "Leitura de documentos de apoio, demonstrativo por rubrica, planilha e relatório técnico",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-12-10",
-    "mudanca": "Leitura de documentos de apoio, demonstrativo por rubrica, planilha e relatório técnico"
-   }
-  ],
-  "fluxo": true,
-  "tema": "",
-  "pagina": "prestacao.html?m=bndes-reemb"
- },
- {
-  "id": "m02",
-  "nome": "Relatório anual de P&D",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v2.3",
-  "status": "obsoleto",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-12-02",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v2.3",
-    "data": "2026-12-02",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2026-09-10",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2026-07-27",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2026-03-18",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m05"
- },
- {
-  "id": "m03",
-  "nome": "Memorial descritivo de projeto",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v1.2",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2025-07-29",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v1.2",
-    "data": "2025-07-29",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-03-26",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m04",
-  "nome": "Quadro de dispêndios",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v3.1",
-  "status": "revisao",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-05-08",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2026-05-08",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-12-28",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-09-08",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-05-06",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m05",
-  "nome": "Declaração de enquadramento",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v2.4",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-03-17",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v2.4",
-    "data": "2026-03-17",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-10-12",
-    "mudanca": "Correção de termos técnicos"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m06",
-  "nome": "Carta de encaminhamento ao MCTI",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v1.5",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-11-18",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.5",
-    "data": "2026-11-18",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2026-07-14",
-    "mudanca": "Estrutura de seções simplificada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m07",
-  "nome": "Plano de contestação por projeto",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v3.0",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-10-08",
-  "mudanca": "Cabeçalho com identidade nova",
-  "historico": [
-   {
-    "versao": "v3.0",
-    "data": "2026-10-08",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2026-05-15",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m08",
-  "nome": "Termo de confidencialidade de projeto",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v3.2",
-  "status": "revisao",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-05-26",
-  "mudanca": "Cláusula revisada",
-  "historico": [
-   {
-    "versao": "v3.2",
-    "data": "2026-05-26",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-12-25",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-08-10",
-    "mudanca": "Correção de termos técnicos"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m09",
-  "nome": "Ficha de profissional de RH",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v1.5",
-  "status": "revisao",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-01-28",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.5",
-    "data": "2026-01-28",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2025-10-08",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-09-05",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-06-03",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m10",
-  "nome": "Resumo executivo Lei do Bem",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v3.2",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2025-09-14",
-  "mudanca": "Cabeçalho com identidade nova",
-  "historico": [
-   {
-    "versao": "v3.2",
-    "data": "2025-09-14",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-04-28",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-03-13",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m11",
-  "nome": "Checklist de documentos Lei do Bem",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v2.0",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-02-21",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v2.0",
-    "data": "2026-02-21",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-10-09",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-05-26",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-02-28",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m12",
-  "nome": "Relatório de glosas",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v1.3",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-10-09",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v1.3",
-    "data": "2026-10-09",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2026-06-29",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2026-04-22",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2026-01-31",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m13",
-  "nome": "Justificativa técnica por projeto",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v2.0",
-  "status": "revisao",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2025-10-24",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v2.0",
-    "data": "2025-10-24",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-09-17",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-07-29",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-04-24",
-    "mudanca": "Correção de termos técnicos"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m14",
-  "nome": "Parecer interno de elegibilidade",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v1.1",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2025-12-27",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.1",
-    "data": "2025-12-27",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-09-04",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m15",
-  "nome": "Anexo de terceiros contratados",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v3.6",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-07-04",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v3.6",
-    "data": "2026-07-04",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v3.5",
-    "data": "2026-03-16",
-    "mudanca": "Correção de termos técnicos"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m16",
-  "nome": "Declaração de dedicação de RH",
-  "area": "Consultoria",
-  "tema": "Lei do Bem",
-  "versao": "v1.3",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei do Bem",
-  "atualizado": "2026-06-28",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.3",
-    "data": "2026-06-28",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2026-03-28",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2026-01-25",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-09-03",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m17",
-  "nome": "Proposta técnica",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v1.2",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-03-28",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v1.2",
-    "data": "2026-03-28",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2026-01-15",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-11-07",
-    "mudanca": "Correção de termos técnicos"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m18",
-  "nome": "Plano de trabalho",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v3.5",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-09-16",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v3.5",
-    "data": "2026-09-16",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v3.4",
-    "data": "2026-05-16",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2025-12-14",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m19",
-  "nome": "Orçamento detalhado",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v1.2",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-01-19",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v1.2",
-    "data": "2026-01-19",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-08-24",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m20",
-  "nome": "Cronograma físico-financeiro",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v2.6",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-11-21",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v2.6",
-    "data": "2026-11-21",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.5",
-    "data": "2026-10-08",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m21",
-  "nome": "Declaração de contrapartida",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v3.2",
-  "status": "obsoleto",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-07-05",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v3.2",
-    "data": "2025-07-05",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-03-02",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2024-12-19",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2024-11-12",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m30"
- },
- {
-  "id": "m22",
-  "nome": "Carta de apresentação",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v1.6",
-  "status": "obsoleto",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-06-06",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v1.6",
-    "data": "2026-06-06",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.5",
-    "data": "2026-02-10",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2025-10-19",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m65"
- },
- {
-  "id": "m23",
-  "nome": "Carta de anuência",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v2.0",
-  "status": "revisao",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-08-19",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v2.0",
-    "data": "2025-08-19",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-04-16",
-    "mudanca": "Estrutura de seções simplificada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m24",
-  "nome": "Carta de intenção",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v3.0",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-09-24",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v3.0",
-    "data": "2025-09-24",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-07-29",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m25",
-  "nome": "Memorial de projeto de inovação",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v1.6",
-  "status": "obsoleto",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-09-26",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v1.6",
-    "data": "2026-09-26",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v1.5",
-    "data": "2026-06-10",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m34"
- },
- {
-  "id": "m26",
-  "nome": "Resumo executivo de proposta",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v1.3",
-  "status": "revisao",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-11-24",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v1.3",
-    "data": "2025-11-24",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-10-07",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-05-09",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-03-30",
-    "mudanca": "Estrutura de seções simplificada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m27",
-  "nome": "Estudo de viabilidade econômica",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v1.3",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-02-12",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v1.3",
-    "data": "2026-02-12",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-10-25",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-06-13",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m28",
-  "nome": "Plano de negócios resumido",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v2.4",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-12-30",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v2.4",
-    "data": "2025-12-30",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-11-21",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-08-23",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m29",
-  "nome": "Declaração de regularidade",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v2.3",
-  "status": "revisao",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-09-19",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v2.3",
-    "data": "2026-09-19",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2026-06-19",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2026-02-20",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2026-01-12",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m30",
-  "nome": "Termo de compromisso",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v3.2",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-11-15",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v3.2",
-    "data": "2026-11-15",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2026-07-14",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2026-02-13",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-12-21",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m31",
-  "nome": "Prestação de contas parcial",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v2.3",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-03-30",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v2.3",
-    "data": "2026-03-30",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2026-01-08",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2025-12-07",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m32",
-  "nome": "Prestação de contas final",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v3.4",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-03-27",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v3.4",
-    "data": "2026-03-27",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2026-01-22",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v3.2",
-    "data": "2025-09-16",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-07-30",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m33",
-  "nome": "Relatório de acompanhamento técnico",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v1.1",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-10-05",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v1.1",
-    "data": "2025-10-05",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-07-24",
-    "mudanca": "Ajuste de texto padrão"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m34",
-  "nome": "Quadro de fontes e usos",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v1.5",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-05-28",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v1.5",
-    "data": "2026-05-28",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2026-02-03",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-12-31",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m35",
-  "nome": "Justificativa de itens orçamentários",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v2.4",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-08-27",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v2.4",
-    "data": "2025-08-27",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-06-25",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-05-26",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2024-12-23",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m36",
-  "nome": "Roteiro de visita técnica",
-  "area": "Consultoria",
-  "tema": "Propostas e planos",
-  "versao": "v2.1",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-09-15",
-  "mudanca": "Cláusula revisada",
-  "historico": [
-   {
-    "versao": "v2.1",
-    "data": "2026-09-15",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2026-05-22",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2026-01-26",
-    "mudanca": "Estrutura de seções simplificada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m37",
-  "nome": "Proposta comercial",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v2.5",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-09-15",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v2.5",
-    "data": "2025-09-15",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.4",
-    "data": "2025-05-08",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-03-04",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2024-11-12",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m38",
-  "nome": "Contrato de prestação de serviços",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v1.2",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-04-12",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v1.2",
-    "data": "2026-04-12",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-11-13",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-06-22",
-    "mudanca": "Ajuste de texto padrão"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m39",
-  "nome": "Aditivo contratual",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v1.5",
-  "status": "obsoleto",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-01-02",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v1.5",
-    "data": "2026-01-02",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2025-08-28",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-04-23",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-01-23",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m38"
- },
- {
-  "id": "m40",
-  "nome": "Termo de aceite",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v2.0",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-08-19",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v2.0",
-    "data": "2025-08-19",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-06-07",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m41",
-  "nome": "Ata de reunião",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v1.5",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-08-18",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v1.5",
-    "data": "2025-08-18",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2025-06-02",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-03-08",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2024-12-27",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m42",
-  "nome": "Relatório mensal de acompanhamento",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v1.3",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-12-02",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.3",
-    "data": "2025-12-02",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-08-16",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-04-22",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m43",
-  "nome": "Plano de projeto de consultoria",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v1.4",
-  "status": "revisao",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-08-10",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v1.4",
-    "data": "2025-08-10",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-06-22",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-03-03",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m44",
-  "nome": "Escopo de trabalho",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v1.4",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-12-27",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.4",
-    "data": "2025-12-27",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-10-15",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-06-24",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-04-23",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m45",
-  "nome": "Termo de abertura de projeto",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v3.1",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-10-06",
-  "mudanca": "Cláusula revisada",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2026-10-06",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2026-05-01",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m46",
-  "nome": "Relatório de diagnóstico",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v2.3",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-07-07",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v2.3",
-    "data": "2025-07-07",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-06-01",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m47",
-  "nome": "Matriz de riscos",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v3.2",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-01-11",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v3.2",
-    "data": "2026-01-11",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-10-14",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-06-15",
-    "mudanca": "Ajuste de texto padrão"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m48",
-  "nome": "Cronograma de entregas",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v2.0",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-07-07",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v2.0",
-    "data": "2026-07-07",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2026-04-22",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m49",
-  "nome": "Briefing de cliente",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v3.6",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-12-27",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v3.6",
-    "data": "2025-12-27",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v3.5",
-    "data": "2025-10-05",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m50",
-  "nome": "Roteiro de apresentação de resultados",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v3.5",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-08-11",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v3.5",
-    "data": "2026-08-11",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v3.4",
-    "data": "2026-06-30",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2026-03-07",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v3.2",
-    "data": "2025-11-22",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m51",
-  "nome": "Termo de encerramento",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v3.1",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-10-30",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2026-10-30",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2026-06-20",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2026-01-31",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-11-06",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m52",
-  "nome": "Pesquisa de satisfação",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v2.1",
-  "status": "obsoleto",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-12-05",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v2.1",
-    "data": "2025-12-05",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2025-10-20",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-08-01",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m48"
- },
- {
-  "id": "m53",
-  "nome": "Declaração de entrega de serviços",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v2.4",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-03-15",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v2.4",
-    "data": "2026-03-15",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-11-26",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-08-30",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m54",
-  "nome": "Controle de horas",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v2.2",
-  "status": "obsoleto",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-03-22",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v2.2",
-    "data": "2026-03-22",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2026-01-01",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2025-09-01",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m42"
- },
- {
-  "id": "m55",
-  "nome": "Política de confidencialidade do cliente",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v1.4",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-02-02",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v1.4",
-    "data": "2026-02-02",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-10-02",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m56",
-  "nome": "Minuta de NDA",
-  "area": "Consultoria",
-  "tema": "Gestão de projetos",
-  "versao": "v1.6",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-09-21",
-  "mudanca": "Cabeçalho com identidade nova",
-  "historico": [
-   {
-    "versao": "v1.6",
-    "data": "2025-09-21",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.5",
-    "data": "2025-06-09",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2025-04-12",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2024-12-29",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m57",
-  "nome": "Ofício de encaminhamento",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v2.3",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-10-17",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v2.3",
-    "data": "2026-10-17",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2026-08-05",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2026-05-09",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m58",
-  "nome": "Ofício de solicitação de documentos",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v3.4",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-05-14",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v3.4",
-    "data": "2026-05-14",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2026-03-10",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v3.2",
-    "data": "2025-12-12",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-10-29",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m59",
-  "nome": "Carta de cobrança de pendências",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v2.1",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-07-14",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v2.1",
-    "data": "2026-07-14",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2026-05-16",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2026-01-17",
-    "mudanca": "Ajuste de texto padrão"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m60",
-  "nome": "Carta de procuração",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v3.1",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-06-09",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2026-06-09",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2026-02-28",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-11-19",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-06-30",
-    "mudanca": "Ajuste de texto padrão"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m61",
-  "nome": "Comunicado de alteração de escopo",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v3.3",
-  "status": "obsoleto",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-03-24",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v3.3",
-    "data": "2026-03-24",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v3.2",
-    "data": "2025-12-24",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-09-14",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-06-28",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m65"
- },
- {
-  "id": "m62",
-  "nome": "Ofício de resposta a exigência",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v3.5",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-05-09",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v3.5",
-    "data": "2026-05-09",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v3.4",
-    "data": "2026-02-10",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2025-12-06",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v3.2",
-    "data": "2025-09-17",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m63",
-  "nome": "Carta de agradecimento",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v1.4",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-10-15",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v1.4",
-    "data": "2026-10-15",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2026-06-25",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m64",
-  "nome": "Convite para reunião",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-11-09",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-11-09",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m65",
-  "nome": "Carta de apresentação da equipe",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v2.4",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-03-19",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v2.4",
-    "data": "2026-03-19",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-12-05",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-11-03",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m66",
-  "nome": "Notificação de prazo",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v3.1",
-  "status": "revisao",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-11-03",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2026-11-03",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2026-09-28",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2026-04-24",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-11-18",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m67",
-  "nome": "Declaração de vínculo",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v3.4",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-09-10",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v3.4",
-    "data": "2025-09-10",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2025-07-16",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v3.2",
-    "data": "2025-06-06",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-03-17",
-    "mudanca": "Estrutura de seções simplificada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m68",
-  "nome": "Carta de recomendação técnica",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v3.5",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-11-15",
-  "mudanca": "Cláusula revisada",
-  "historico": [
-   {
-    "versao": "v3.5",
-    "data": "2025-11-15",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v3.4",
-    "data": "2025-09-22",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2025-07-26",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m69",
-  "nome": "Ofício a órgão público",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v2.3",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-05-18",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v2.3",
-    "data": "2026-05-18",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2026-03-01",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2026-01-06",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2025-09-29",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m70",
-  "nome": "Termo de ciência",
-  "area": "Consultoria",
-  "tema": "Cartas e ofícios",
-  "versao": "v2.0",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-08-16",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v2.0",
-    "data": "2025-08-16",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-04-24",
-    "mudanca": "Correção de termos técnicos"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m71",
-  "nome": "Dossiê do cliente",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v1.1",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-09-11",
-  "mudanca": "Cabeçalho com identidade nova",
-  "historico": [
-   {
-    "versao": "v1.1",
-    "data": "2026-09-11",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2026-05-27",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m72",
-  "nome": "Capa de dossiê",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v2.2",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-09-14",
-  "mudanca": "Cabeçalho com identidade nova",
-  "historico": [
-   {
-    "versao": "v2.2",
-    "data": "2025-09-14",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2025-04-14",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m73",
-  "nome": "Índice de dossiê",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v3.1",
-  "status": "revisao",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-02-11",
-  "mudanca": "Cabeçalho com identidade nova",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2026-02-11",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-09-08",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-08-03",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m74",
-  "nome": "Checklist de dossiê",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v3.5",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-07-08",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v3.5",
-    "data": "2026-07-08",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v3.4",
-    "data": "2026-03-07",
-    "mudanca": "Estrutura de seções simplificada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m75",
-  "nome": "Resumo de histórico do cliente",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v1.4",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-10-30",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v1.4",
-    "data": "2025-10-30",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-06-14",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m76",
-  "nome": "Dossiê de projeto de P&D",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v3.6",
-  "status": "revisao",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-11-01",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v3.6",
-    "data": "2025-11-01",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v3.5",
-    "data": "2025-06-22",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m77",
-  "nome": "Dossiê de contestação",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v2.4",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-06-05",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v2.4",
-    "data": "2026-06-05",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2026-03-03",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-12-15",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2025-08-30",
-    "mudanca": "Estrutura de seções simplificada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m78",
-  "nome": "Dossiê de financiamento",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v3.4",
-  "status": "revisao",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-01-05",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v3.4",
-    "data": "2026-01-05",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2025-09-30",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m79",
-  "nome": "Relatório de documentos pendentes",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v3.0",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-01-22",
-  "mudanca": "Cláusula revisada",
-  "historico": [
-   {
-    "versao": "v3.0",
-    "data": "2026-01-22",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-09-02",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-05-10",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2025-02-16",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m80",
-  "nome": "Registro de comunicações",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v3.1",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-05-04",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2026-05-04",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-12-18",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-07-26",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-03-02",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m81",
-  "nome": "Linha do tempo do cliente",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v3.1",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-02-04",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2026-02-04",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-12-11",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-07-11",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m82",
-  "nome": "Ficha cadastral do cliente",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v3.3",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-12-19",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v3.3",
-    "data": "2025-12-19",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v3.2",
-    "data": "2025-10-13",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-09-08",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-08-07",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m83",
-  "nome": "Mapa de contatos do cliente",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v1.2",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-07-25",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v1.2",
-    "data": "2025-07-25",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-06-13",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-04-29",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m84",
-  "nome": "Resumo de incentivos utilizados",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-06-16",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-06-16",
-    "mudanca": "Estrutura de seções simplificada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m85",
-  "nome": "Controle de certidões",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2026-08-29",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-08-29",
-    "mudanca": "Ajuste de texto padrão"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m86",
-  "nome": "Termo de entrega de dossiê",
-  "area": "Consultoria",
-  "tema": "Dossiês",
-  "versao": "v2.4",
-  "status": "revisao",
-  "responsavel": "Equipe de inovação",
-  "atualizado": "2025-12-13",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v2.4",
-    "data": "2025-12-13",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-08-01",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-06-26",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2025-03-18",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m87",
-  "nome": "Proposta de crédito para inovação",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v2.5",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-12-23",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v2.5",
-    "data": "2025-12-23",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v2.4",
-    "data": "2025-09-27",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-08-20",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-06-11",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m88",
-  "nome": "Plano de investimento financiado",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v3.2",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-12-07",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v3.2",
-    "data": "2025-12-07",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2025-10-10",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m89",
-  "nome": "Demonstrativo de fontes e usos",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v2.2",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-11-19",
-  "mudanca": "Cabeçalho com identidade nova",
-  "historico": [
-   {
-    "versao": "v2.2",
-    "data": "2026-11-19",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2026-09-02",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2026-08-01",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2026-03-18",
-    "mudanca": "Ajuste de texto padrão"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m90",
-  "nome": "Cronograma de desembolso",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v2.6",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-11-17",
-  "mudanca": "Cabeçalho com identidade nova",
-  "historico": [
-   {
-    "versao": "v2.6",
-    "data": "2025-11-17",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.5",
-    "data": "2025-10-16",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m91",
-  "nome": "Declaração de garantias",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v3.5",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-06-17",
-  "mudanca": "Cláusula revisada",
-  "historico": [
-   {
-    "versao": "v3.5",
-    "data": "2026-06-17",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v3.4",
-    "data": "2026-02-02",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2025-11-13",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m92",
-  "nome": "Memorial econômico-financeiro",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v2.5",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-04-16",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v2.5",
-    "data": "2026-04-16",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.4",
-    "data": "2026-01-31",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-10-29",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-08-16",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m93",
-  "nome": "Relatório de utilização de recursos",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v3.5",
-  "status": "obsoleto",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-03-15",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v3.5",
-    "data": "2026-03-15",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v3.4",
-    "data": "2025-10-27",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m89"
- },
- {
-  "id": "m94",
-  "nome": "Termo de aditamento de crédito",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v2.1",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-04-07",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v2.1",
-    "data": "2026-04-07",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2025-11-11",
-    "mudanca": "Correção de termos técnicos"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m95",
-  "nome": "Planilha de capacidade de pagamento",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v3.1",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-04-18",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2026-04-18",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2026-02-22",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m96",
-  "nome": "Resumo da operação",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v1.3",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-09-21",
-  "mudanca": "Cláusula revisada",
-  "historico": [
-   {
-    "versao": "v1.3",
-    "data": "2025-09-21",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-08-02",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-04-14",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2024-11-08",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m97",
-  "nome": "Checklist de contratação",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v1.0",
-  "status": "revisao",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-11-17",
-  "mudanca": "Cabeçalho com identidade nova",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-11-17",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m98",
-  "nome": "Carta de solicitação de crédito",
-  "area": "Financiamento",
-  "tema": "",
-  "versao": "v3.1",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-11-09",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2025-11-09",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-08-04",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-03-22",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-01-07",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m99",
-  "nome": "Laudo de avaliação de ativo intangível",
-  "area": "Ativo intangível",
-  "tema": "",
-  "versao": "v2.1",
-  "status": "vigente",
-  "responsavel": "Consultoria de PI",
-  "atualizado": "2026-07-25",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v2.1",
-    "data": "2026-07-25",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2026-04-18",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-11-20",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-08-06",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m100",
-  "nome": "Relatório de identificação de ativos",
-  "area": "Ativo intangível",
-  "tema": "",
-  "versao": "v1.2",
-  "status": "vigente",
-  "responsavel": "Consultoria de PI",
-  "atualizado": "2026-07-17",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v1.2",
-    "data": "2026-07-17",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2026-02-10",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-10-26",
-    "mudanca": "Estrutura de seções simplificada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m101",
-  "nome": "Termo de cessão de direitos",
-  "area": "Ativo intangível",
-  "tema": "",
-  "versao": "v2.2",
-  "status": "vigente",
-  "responsavel": "Consultoria de PI",
-  "atualizado": "2026-04-18",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v2.2",
-    "data": "2026-04-18",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2025-12-15",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2025-09-11",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-08-05",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m102",
-  "nome": "Declaração de titularidade de PI",
-  "area": "Ativo intangível",
-  "tema": "",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Consultoria de PI",
-  "atualizado": "2026-03-24",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-03-24",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m103",
-  "nome": "Ficha de registro de software",
-  "area": "Ativo intangível",
-  "tema": "",
-  "versao": "v3.3",
-  "status": "vigente",
-  "responsavel": "Consultoria de PI",
-  "atualizado": "2026-08-29",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v3.3",
-    "data": "2026-08-29",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v3.2",
-    "data": "2026-04-04",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2026-01-13",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m104",
-  "nome": "Memorial de patente",
-  "area": "Ativo intangível",
-  "tema": "",
-  "versao": "v2.2",
-  "status": "vigente",
-  "responsavel": "Consultoria de PI",
-  "atualizado": "2026-10-19",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v2.2",
-    "data": "2026-10-19",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2026-06-27",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2026-05-09",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2026-02-18",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m105",
-  "nome": "Contrato de licenciamento",
-  "area": "Ativo intangível",
-  "tema": "",
-  "versao": "v3.2",
-  "status": "vigente",
-  "responsavel": "Consultoria de PI",
-  "atualizado": "2026-04-11",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v3.2",
-    "data": "2026-04-11",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2026-01-24",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-12-06",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-10-13",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m106",
-  "nome": "Relatório de mensuração contábil",
-  "area": "Ativo intangível",
-  "tema": "",
-  "versao": "v2.4",
-  "status": "vigente",
-  "responsavel": "Consultoria de PI",
-  "atualizado": "2026-03-20",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v2.4",
-    "data": "2026-03-20",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-10-29",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-05-30",
-    "mudanca": "Cláusula revisada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m107",
-  "nome": "Política de gestão de PI",
-  "area": "Ativo intangível",
-  "tema": "",
-  "versao": "v1.6",
-  "status": "vigente",
-  "responsavel": "Consultoria de PI",
-  "atualizado": "2025-11-23",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v1.6",
-    "data": "2025-11-23",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v1.5",
-    "data": "2025-08-22",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2025-06-30",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m108",
-  "nome": "Plano de investimento Mover",
-  "area": "Mover",
-  "tema": "",
-  "versao": "v1.6",
-  "status": "vigente",
-  "responsavel": "Equipe Mover",
-  "atualizado": "2026-04-12",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v1.6",
-    "data": "2026-04-12",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v1.5",
-    "data": "2026-02-01",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2025-09-16",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m109",
-  "nome": "Declaração de habilitação Mover",
-  "area": "Mover",
-  "tema": "",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Equipe Mover",
-  "atualizado": "2026-06-15",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-06-15",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m110",
-  "nome": "Relatório de comprovação de investimentos",
-  "area": "Mover",
-  "tema": "",
-  "versao": "v1.5",
-  "status": "obsoleto",
-  "responsavel": "Equipe Mover",
-  "atualizado": "2025-11-15",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.5",
-    "data": "2025-11-15",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2025-06-17",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-02-12",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2024-12-13",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m108"
- },
- {
-  "id": "m111",
-  "nome": "Quadro de dispêndios Mover",
-  "area": "Mover",
-  "tema": "",
-  "versao": "v2.5",
-  "status": "vigente",
-  "responsavel": "Equipe Mover",
-  "atualizado": "2025-08-30",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v2.5",
-    "data": "2025-08-30",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.4",
-    "data": "2025-04-10",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2024-11-23",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m112",
-  "nome": "Carta de encaminhamento Mover",
-  "area": "Mover",
-  "tema": "",
-  "versao": "v2.1",
-  "status": "vigente",
-  "responsavel": "Equipe Mover",
-  "atualizado": "2025-08-21",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v2.1",
-    "data": "2025-08-21",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2025-07-18",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-03-03",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2024-12-15",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m113",
-  "nome": "Memorial de projeto de mobilidade",
-  "area": "Mover",
-  "tema": "",
-  "versao": "v1.6",
-  "status": "obsoleto",
-  "responsavel": "Equipe Mover",
-  "atualizado": "2026-01-16",
-  "mudanca": "Inclusão de anexo obrigatório",
-  "historico": [
-   {
-    "versao": "v1.6",
-    "data": "2026-01-16",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v1.5",
-    "data": "2025-08-18",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.4",
-    "data": "2025-06-19",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m109"
- },
- {
-  "id": "m114",
-  "nome": "Termo de compromisso de P&D automotivo",
-  "area": "Mover",
-  "tema": "",
-  "versao": "v3.4",
-  "status": "obsoleto",
-  "responsavel": "Equipe Mover",
-  "atualizado": "2025-10-14",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v3.4",
-    "data": "2025-10-14",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v3.3",
-    "data": "2025-05-23",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v3.2",
-    "data": "2025-02-06",
-    "mudanca": "Revisão jurídica do texto"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m112"
- },
- {
-  "id": "m115",
-  "nome": "Checklist de documentos Mover",
-  "area": "Mover",
-  "tema": "",
-  "versao": "v1.3",
-  "status": "vigente",
-  "responsavel": "Equipe Mover",
-  "atualizado": "2026-01-25",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v1.3",
-    "data": "2026-01-25",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-11-10",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-07-17",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-04-23",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m116",
-  "nome": "Proposta de subvenção",
-  "area": "Subvenção econômica",
-  "tema": "",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-05-22",
-  "mudanca": "Tabela de valores atualizada",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-05-22",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m117",
-  "nome": "Plano de aplicação de recursos",
-  "area": "Subvenção econômica",
-  "tema": "",
-  "versao": "v2.3",
-  "status": "obsoleto",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-07-11",
-  "mudanca": "Ajuste de texto padrão",
-  "historico": [
-   {
-    "versao": "v2.3",
-    "data": "2026-07-11",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2026-04-16",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2025-12-15",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2025-10-28",
-    "mudanca": "Correção de termos técnicos"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m122"
- },
- {
-  "id": "m118",
-  "nome": "Relatório técnico-financeiro parcial",
-  "area": "Subvenção econômica",
-  "tema": "",
-  "versao": "v2.1",
-  "status": "revisao",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-04-21",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v2.1",
-    "data": "2026-04-21",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v2.0",
-    "data": "2026-02-05",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2025-12-27",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m119",
-  "nome": "Relatório técnico-financeiro final",
-  "area": "Subvenção econômica",
-  "tema": "",
-  "versao": "v1.4",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-11-12",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v1.4",
-    "data": "2026-11-12",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2026-06-23",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2026-05-12",
-    "mudanca": "Rodapé e numeração padronizados"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m120",
-  "nome": "Declaração de não duplicidade de recursos",
-  "area": "Subvenção econômica",
-  "tema": "",
-  "versao": "v1.1",
-  "status": "obsoleto",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-08-22",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v1.1",
-    "data": "2026-08-22",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2026-06-25",
-    "mudanca": "Cabeçalho com identidade nova"
-   }
-  ],
-  "fluxo": false,
-  "substituto": "m116"
- },
- {
-  "id": "m121",
-  "nome": "Termo de contrapartida",
-  "area": "Subvenção econômica",
-  "tema": "",
-  "versao": "v1.0",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2026-03-12",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.0",
-    "data": "2026-03-12",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m122",
-  "nome": "Checklist de prestação de contas",
-  "area": "Subvenção econômica",
-  "tema": "",
-  "versao": "v2.5",
-  "status": "vigente",
-  "responsavel": "Consultoria financeira",
-  "atualizado": "2025-07-08",
-  "mudanca": "Revisão jurídica do texto",
-  "historico": [
-   {
-    "versao": "v2.5",
-    "data": "2025-07-08",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.4",
-    "data": "2025-02-20",
-    "mudanca": "Revisão jurídica do texto"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2024-12-30",
-    "mudanca": "Ajuste de texto padrão"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m123",
-  "nome": "Relatório demonstrativo anual",
-  "area": "Lei de Informática",
-  "tema": "",
-  "versao": "v1.2",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei de Informática",
-  "atualizado": "2025-10-28",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v1.2",
-    "data": "2025-10-28",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2025-07-22",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2025-06-19",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m124",
-  "nome": "Plano de aplicação em P&D",
-  "area": "Lei de Informática",
-  "tema": "",
-  "versao": "v3.0",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei de Informática",
-  "atualizado": "2026-10-27",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v3.0",
-    "data": "2026-10-27",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2026-07-28",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2026-06-14",
-    "mudanca": "Tabela de valores atualizada"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2026-02-28",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m125",
-  "nome": "Declaração de produtos incentivados",
-  "area": "Lei de Informática",
-  "tema": "",
-  "versao": "v1.3",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei de Informática",
-  "atualizado": "2025-07-17",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v1.3",
-    "data": "2025-07-17",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v1.2",
-    "data": "2025-04-02",
-    "mudanca": "Inclusão de anexo obrigatório"
-   },
-   {
-    "versao": "v1.1",
-    "data": "2024-11-09",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v1.0",
-    "data": "2024-10-05",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m126",
-  "nome": "Quadro de investimentos obrigatórios",
-  "area": "Lei de Informática",
-  "tema": "",
-  "versao": "v3.5",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei de Informática",
-  "atualizado": "2026-01-18",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v3.5",
-    "data": "2026-01-18",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v3.4",
-    "data": "2025-12-11",
-    "mudanca": "Correção de termos técnicos"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m127",
-  "nome": "Memorial de projeto de P&D",
-  "area": "Lei de Informática",
-  "tema": "",
-  "versao": "v3.2",
-  "status": "revisao",
-  "responsavel": "Consultoria Lei de Informática",
-  "atualizado": "2026-09-25",
-  "mudanca": "Correção de termos técnicos",
-  "historico": [
-   {
-    "versao": "v3.2",
-    "data": "2026-09-25",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v3.1",
-    "data": "2026-05-08",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-12-02",
-    "mudanca": "Tabela de valores atualizada"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m128",
-  "nome": "Termo de convênio com instituição",
-  "area": "Lei de Informática",
-  "tema": "",
-  "versao": "v3.0",
-  "status": "revisao",
-  "responsavel": "Consultoria Lei de Informática",
-  "atualizado": "2025-09-17",
-  "mudanca": "Cláusula revisada",
-  "historico": [
-   {
-    "versao": "v3.0",
-    "data": "2025-09-17",
-    "mudanca": "Cláusula revisada"
-   },
-   {
-    "versao": "v2.3",
-    "data": "2025-06-15",
-    "mudanca": "Ajuste de texto padrão"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m129",
-  "nome": "Checklist de entrega anual",
-  "area": "Lei de Informática",
-  "tema": "",
-  "versao": "v3.1",
-  "status": "vigente",
-  "responsavel": "Consultoria Lei de Informática",
-  "atualizado": "2025-12-26",
-  "mudanca": "Estrutura de seções simplificada",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2025-12-26",
-    "mudanca": "Estrutura de seções simplificada"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-10-29",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m130",
-  "nome": "Solicitação de reembolso",
-  "area": "Administrativo",
-  "tema": "",
-  "versao": "v3.6",
-  "status": "vigente",
-  "responsavel": "Administrativo",
-  "atualizado": "2025-08-04",
-  "mudanca": "Novo campo de CNPJ e endereço",
-  "historico": [
-   {
-    "versao": "v3.6",
-    "data": "2025-08-04",
-    "mudanca": "Novo campo de CNPJ e endereço"
-   },
-   {
-    "versao": "v3.5",
-    "data": "2025-04-16",
-    "mudanca": "Cabeçalho com identidade nova"
-   },
-   {
-    "versao": "v3.4",
-    "data": "2025-01-14",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
  },
  {
   "id": "m131",
-  "nome": "Relatório de despesas de viagem",
-  "area": "Administrativo",
-  "tema": "",
-  "versao": "v1.4",
-  "status": "vigente",
-  "responsavel": "Administrativo",
-  "atualizado": "2026-07-14",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v1.4",
-    "data": "2026-07-14",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v1.3",
-    "data": "2026-06-08",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m132",
-  "nome": "Ordem de serviço interna",
-  "area": "Administrativo",
-  "tema": "",
-  "versao": "v3.1",
-  "status": "revisao",
-  "responsavel": "Administrativo",
-  "atualizado": "2025-10-05",
-  "mudanca": "Rodapé e numeração padronizados",
-  "historico": [
-   {
-    "versao": "v3.1",
-    "data": "2025-10-05",
-    "mudanca": "Rodapé e numeração padronizados"
-   },
-   {
-    "versao": "v3.0",
-    "data": "2025-08-20",
-    "mudanca": "Inclusão de anexo obrigatório"
-   }
-  ],
-  "fluxo": false
- },
- {
-  "id": "m133",
-  "nome": "Termo de responsabilidade de equipamento",
-  "area": "Administrativo",
-  "tema": "",
+  "nome": "Relatório de comprovação de investimentos",
+  "pasta": "mover",
+  "tipo": "Relatórios",
   "versao": "v1.1",
   "status": "vigente",
-  "responsavel": "Administrativo",
-  "atualizado": "2025-12-16",
-  "mudanca": "Inclusão de anexo obrigatório",
+  "responsavel": "Equipe MOVER",
+  "fluxo": false,
+  "atualizado": "2026-05-05",
+  "mudanca": "Correção de cálculo de totais",
   "historico": [
    {
     "versao": "v1.1",
-    "data": "2025-12-16",
-    "mudanca": "Inclusão de anexo obrigatório"
+    "data": "2026-05-05",
+    "mudanca": "Correção de cálculo de totais"
    },
    {
     "versao": "v1.0",
-    "data": "2025-09-17",
-    "mudanca": "Inclusão de anexo obrigatório"
+    "data": "2026-02-08",
+    "mudanca": "Correção de cálculo de totais"
    }
   ],
-  "fluxo": false
+  "campos": [
+   "Período",
+   "Valores por rubrica",
+   "Datas dos marcos"
+  ]
  },
  {
-  "id": "m134",
-  "nome": "Registro de ocorrência interna",
-  "area": "Administrativo",
-  "tema": "",
-  "versao": "v2.3",
+  "id": "m132",
+  "nome": "Plano de investimento MOVER",
+  "pasta": "mover",
+  "tipo": "Propostas e planos",
+  "versao": "v3.0",
   "status": "vigente",
-  "responsavel": "Administrativo",
-  "atualizado": "2025-07-24",
-  "mudanca": "Ajuste de texto padrão",
+  "responsavel": "Equipe MOVER",
+  "fluxo": false,
+  "atualizado": "2026-04-27",
+  "mudanca": "Atualização de referências normativas",
   "historico": [
    {
-    "versao": "v2.3",
-    "data": "2025-07-24",
-    "mudanca": "Ajuste de texto padrão"
-   },
-   {
-    "versao": "v2.2",
-    "data": "2025-06-07",
-    "mudanca": "Correção de termos técnicos"
-   },
-   {
-    "versao": "v2.1",
-    "data": "2025-02-13",
-    "mudanca": "Rodapé e numeração padronizados"
+    "versao": "v3.0",
+    "data": "2026-04-27",
+    "mudanca": "Atualização de referências normativas"
    },
    {
     "versao": "v2.0",
-    "data": "2025-01-02",
-    "mudanca": "Rodapé e numeração padronizados"
+    "data": "2025-09-25",
+    "mudanca": "Versão anterior do modelo"
    }
   ],
-  "fluxo": false
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m133",
+  "nome": "Memorial de projeto de mobilidade",
+  "pasta": "mover",
+  "tipo": "Propostas e planos",
+  "versao": "v1.0",
+  "status": "vigente",
+  "responsavel": "Equipe MOVER",
+  "fluxo": false,
+  "atualizado": "2026-07-18",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v1.0",
+    "data": "2026-07-18",
+    "mudanca": "Ajuste de redação"
+   }
+  ],
+  "campos": [
+   "Valor solicitado",
+   "Prazo de execução",
+   "Contrapartida"
+  ]
+ },
+ {
+  "id": "m134",
+  "nome": "Quadro de dispêndios MOVER",
+  "pasta": "mover",
+  "tipo": "Planilhas e quadros",
+  "versao": "v2.0",
+  "status": "vigente",
+  "responsavel": "Equipe MOVER",
+  "fluxo": false,
+  "atualizado": "2026-09-12",
+  "mudanca": "Novo layout de tabela",
+  "historico": [
+   {
+    "versao": "v2.0",
+    "data": "2026-09-12",
+    "mudanca": "Novo layout de tabela"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-07-13",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Período",
+   "Valores",
+   "Quantidades"
+  ]
  },
  {
   "id": "m135",
-  "nome": "Controle de acesso de visitantes",
-  "area": "Administrativo",
-  "tema": "",
-  "versao": "v3.5",
+  "nome": "Declaração de habilitação",
+  "pasta": "mover",
+  "tipo": "Declarações e termos",
+  "versao": "v2.3",
   "status": "vigente",
-  "responsavel": "Administrativo",
-  "atualizado": "2026-02-16",
-  "mudanca": "Revisão jurídica do texto",
+  "responsavel": "Equipe MOVER",
+  "fluxo": false,
+  "atualizado": "2026-09-15",
+  "mudanca": "Atualização de referências normativas",
   "historico": [
    {
-    "versao": "v3.5",
-    "data": "2026-02-16",
-    "mudanca": "Revisão jurídica do texto"
+    "versao": "v2.3",
+    "data": "2026-09-15",
+    "mudanca": "Atualização de referências normativas"
    },
    {
-    "versao": "v3.4",
-    "data": "2026-01-01",
-    "mudanca": "Inclusão de anexo obrigatório"
+    "versao": "v2.2",
+    "data": "2026-05-26",
+    "mudanca": "Correção de cálculo de totais"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-06-23",
+    "mudanca": "Versão anterior do modelo"
    }
   ],
-  "fluxo": false
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m136",
+  "nome": "Termo de compromisso de P&D automotivo",
+  "pasta": "mover",
+  "tipo": "Declarações e termos",
+  "versao": "v2.1",
+  "status": "vigente",
+  "responsavel": "Equipe MOVER",
+  "fluxo": false,
+  "atualizado": "2026-11-07",
+  "mudanca": "Cabeçalho padronizado",
+  "historico": [
+   {
+    "versao": "v2.1",
+    "data": "2026-11-07",
+    "mudanca": "Cabeçalho padronizado"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2026-10-03",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v1.0",
+    "data": "2025-03-15",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Razão social e CNPJ",
+   "Data",
+   "Valor declarado"
+  ]
+ },
+ {
+  "id": "m137",
+  "nome": "Carta de encaminhamento MOVER",
+  "pasta": "mover",
+  "tipo": "Cartas e ofícios",
+  "versao": "v1.3",
+  "status": "vigente",
+  "responsavel": "Equipe MOVER",
+  "fluxo": false,
+  "atualizado": "2026-07-03",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v1.3",
+    "data": "2026-07-03",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v1.2",
+    "data": "2026-06-16",
+    "mudanca": "Campos reorganizados"
+   }
+  ],
+  "campos": [
+   "Destinatário",
+   "Data",
+   "Assunto"
+  ]
+ },
+ {
+  "id": "m138",
+  "nome": "Checklist de documentos MOVER",
+  "pasta": "mover",
+  "tipo": "Checklists",
+  "versao": "v3.2",
+  "status": "vigente",
+  "responsavel": "Equipe MOVER",
+  "fluxo": false,
+  "atualizado": "2026-07-13",
+  "mudanca": "Ajuste de redação",
+  "historico": [
+   {
+    "versao": "v3.2",
+    "data": "2026-07-13",
+    "mudanca": "Ajuste de redação"
+   },
+   {
+    "versao": "v3.1",
+    "data": "2026-03-16",
+    "mudanca": "Campos reorganizados"
+   },
+   {
+    "versao": "v2.0",
+    "data": "2025-03-14",
+    "mudanca": "Versão anterior do modelo"
+   }
+  ],
+  "campos": [
+   "Cliente",
+   "Prazo de entrega"
+  ]
  }
 ];
